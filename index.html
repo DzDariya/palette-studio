@@ -1,0 +1,2722 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Студия палитры — интерьер по правилу 60–30–10</title>
+<meta name="description" content="Авторский инструмент дизайнера: подбор гармоничной палитры для интерьера по правилу 60–30–10 в пространстве OKLCH, с кодами HEX, RAL и NCS.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F5F0EB'/%3E%3Ccircle cx='12' cy='13' r='7' fill='%23E2DAD0'/%3E%3Ccircle cx='20' cy='13' r='7' fill='%2393896D' opacity='.9'/%3E%3Ccircle cx='16' cy='21' r='7' fill='%232F5480'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ТЁПЛАЯ СВЕТЛАЯ ТЕМА
+   ============================================================ */
+:root{
+  --bg:            #F5F0EB;
+  --bg-hi:         #FDFBF7;
+  --bg-lo:         #EFE6DA;
+  --surface:       #FFFFFF;
+  --surface-2:     #FCFAF7;
+  --surface-3:     #F8F3EC;
+  --line:          #EADFD2;
+  --line-2:        #DCCDBB;
+  --ink:           #2B2521;
+  --ink-2:         #5E554C;
+  --ink-3:         #8C8175;
+  --accent:        #A65B3C;
+  --accent-deep:   #7E422A;
+  --accent-soft:   #F7EAE0;
+  --brass:         #C39A63;
+  --ok:            #4E7A55;
+  --r:             22px;
+  --r-sm:          14px;
+  --shadow-xs:     0 1px 2px rgba(72,52,35,.05);
+  --shadow-sm:     0 2px 6px rgba(72,52,35,.05), 0 10px 24px -20px rgba(72,52,35,.45);
+  --shadow:        0 2px 6px rgba(72,52,35,.04), 0 22px 44px -32px rgba(72,52,35,.55);
+  --shadow-lg:     0 4px 10px rgba(72,52,35,.05), 0 30px 60px -34px rgba(72,52,35,.55);
+  --sans: "Plus Jakarta Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --mono: "SFMono-Regular", ui-monospace, "Cascadia Mono", Consolas, "Liberation Mono", monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+[hidden]{ display:none !important; }
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.5;
+  color:var(--ink);
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(1100px 620px at 82% -12%, rgba(195,154,99,.20), transparent 62%),
+    radial-gradient(900px 560px at -8% 4%, rgba(166,91,60,.10), transparent 58%),
+    linear-gradient(180deg, #FCF9F5 0%, #F5F0EB 46%, #EFE6DA 100%);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:"";
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:0;
+  opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+img,svg{ max-width:100%; }
+button,input,select,textarea{ font:inherit; color:inherit; }
+button{ cursor:pointer; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+::selection{ background:rgba(166,91,60,.18); }
+
+::-webkit-scrollbar{ width:10px; height:10px; }
+::-webkit-scrollbar-track{ background:transparent; }
+::-webkit-scrollbar-thumb{ background:#DCCDBB; border-radius:99px; border:2px solid var(--bg); }
+::-webkit-scrollbar-thumb:hover{ background:#C7B39C; }
+
+.wrap{ width:100%; max-width:1260px; margin:0 auto; padding:0 24px; position:relative; z-index:1; }
+
+/* ============================================================
+   ТИПОГРАФИКА
+   ============================================================ */
+.h-display{ font-family:var(--serif); font-weight:600; letter-spacing:.01em; line-height:1.08; margin:0; }
+.h2{ font-family:var(--serif); font-weight:600; font-size:clamp(24px, 2.4vw, 31px); line-height:1.12; margin:0; color:var(--ink); }
+.h3{ font-family:var(--serif); font-weight:600; font-size:21px; line-height:1.2; margin:0; color:var(--ink); }
+.eyebrow{
+  display:inline-flex; align-items:center; gap:7px;
+  font-size:10.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--accent);
+}
+.eyebrow svg{ width:13px; height:13px; }
+.hint{ margin:0; font-size:12.5px; line-height:1.55; color:var(--ink-3); font-weight:400; }
+.mono{ font-family:var(--mono); letter-spacing:.04em; }
+
+/* ============================================================
+   ХЕДЕР
+   ============================================================ */
+.topbar{
+  position:sticky; top:0; z-index:50;
+  background:rgba(253,251,247,.86);
+  -webkit-backdrop-filter:saturate(140%) blur(14px);
+  backdrop-filter:saturate(140%) blur(14px);
+  border-bottom:1px solid rgba(220,205,187,.65);
+}
+.topbar__inner{ height:76px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.brand{ display:flex; align-items:center; gap:14px; text-decoration:none; color:inherit; }
+.brand__mark{
+  width:48px; height:48px; border-radius:16px; flex:0 0 auto;
+  display:grid; place-items:center; overflow:hidden;
+  background:linear-gradient(150deg,#FFFDF9,#F3EADF);
+  border:1px solid rgba(195,154,99,.45);
+  box-shadow:0 6px 18px -12px rgba(126,66,42,.65), inset 0 1px 0 #fff;
+}
+.brand__mark img{ width:100%; height:100%; object-fit:contain; padding:4px; display:block; }
+.brand__mark .monogram{ font-family:var(--serif); font-weight:700; font-size:19px; color:var(--accent-deep); letter-spacing:.02em; }
+.brand__title{ display:block; font-family:var(--serif); font-weight:600; font-size:23px; line-height:1; letter-spacing:.09em; text-transform:uppercase; color:var(--ink); }
+.brand__sub{ display:block; margin-top:5px; font-size:10px; font-weight:600; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-3); }
+.legend{ display:flex; align-items:center; gap:8px; }
+.legend__item{
+  display:inline-flex; align-items:center; gap:7px;
+  padding:7px 12px; border-radius:99px;
+  background:rgba(255,255,255,.72); border:1px solid var(--line);
+  font-size:11.5px; font-weight:600; color:var(--ink-2); white-space:nowrap;
+  box-shadow:var(--shadow-xs);
+}
+.dot{ width:9px; height:9px; border-radius:50%; flex:0 0 auto; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+
+/* ============================================================
+   КОМПОНОВКА
+   ============================================================ */
+main{ flex:1 0 auto; padding:26px 0 40px; position:relative; z-index:1; }
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+}
+.panel__head{ display:flex; align-items:flex-start; justify-content:space-between; gap:18px; flex-wrap:wrap; margin-bottom:18px; }
+.section{ margin-bottom:22px; }
+.section--presets{ padding:22px 22px 20px; }
+
+.stack{ display:grid; gap:18px; }
+.workspace{ display:grid; grid-template-columns:392px minmax(0,1fr); gap:22px; align-items:start; }
+.col{ display:grid; gap:18px; min-width:0; }
+
+/* ============================================================
+   КНОПКИ
+   ============================================================ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:9px;
+  padding:11px 17px; border-radius:14px;
+  border:1px solid var(--line-2);
+  background:var(--surface);
+  color:var(--ink);
+  font-size:12.5px; font-weight:600; letter-spacing:.01em;
+  box-shadow:var(--shadow-xs);
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease, border-color .16s ease, color .16s ease;
+  white-space:nowrap;
+}
+.btn svg{ width:16px; height:16px; flex:0 0 auto; }
+.btn:hover{ background:var(--surface-3); border-color:#CBB9A3; transform:translateY(-1px); box-shadow:var(--shadow-sm); }
+.btn:active{ transform:translateY(0); }
+.btn:disabled{ opacity:.6; cursor:progress; transform:none; }
+.btn--primary{
+  background:linear-gradient(140deg,#B86A48 0%, #A05737 55%, #8C4728 100%);
+  border-color:#8C4728; color:#FFF9F4;
+  box-shadow:0 10px 24px -14px rgba(140,71,40,.95), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.btn--primary:hover{ background:linear-gradient(140deg,#C1744F 0%, #A85E3B 55%, #91492A 100%); color:#fff; border-color:#7E3E22; }
+.btn--ghost{ background:var(--surface); }
+.btn--soft{ background:var(--accent-soft); border-color:#EFD8C8; color:var(--accent-deep); }
+.btn--soft:hover{ background:#F3DFD0; border-color:#E3C4AF; }
+.btn--lg{ padding:14px 24px; font-size:13.5px; border-radius:15px; }
+.btn--block{ width:100%; }
+.btn--icon{ width:44px; height:44px; padding:0; border-radius:13px; }
+.btn svg{ stroke:currentColor; }
+
+.icon-line{ fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ============================================================
+   ПРИРОДНЫЕ РЕФЕРЕНСЫ
+   ============================================================ */
+.preset-grid{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; }
+.preset{
+  position:relative; display:block; padding:0; text-align:left;
+  border-radius:16px; overflow:hidden;
+  border:1px solid var(--line);
+  background:var(--surface-2);
+  box-shadow:var(--shadow-xs);
+  transition:transform .22s cubic-bezier(.2,.7,.3,1), box-shadow .22s ease, border-color .22s ease;
+}
+.preset:hover{ transform:translateY(-3px); box-shadow:var(--shadow-sm); border-color:var(--line-2); }
+.preset.is-active{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(166,91,60,.14), var(--shadow-sm); }
+.preset__art{ display:block; position:relative; height:96px; overflow:hidden; }
+.preset__art svg{ width:100%; height:100%; display:block; transform:scale(1.02); transition:transform .6s cubic-bezier(.2,.7,.3,1); }
+.preset:hover .preset__art svg{ transform:scale(1.09); }
+.preset__check{
+  position:absolute; top:8px; right:8px; width:20px; height:20px; border-radius:50%;
+  display:none; place-items:center; background:rgba(255,255,255,.94); color:var(--accent-deep);
+  box-shadow:0 2px 6px rgba(0,0,0,.18);
+}
+.preset__check svg{ width:12px; height:12px; }
+.preset.is-active .preset__check{ display:grid; }
+.preset__body{ display:block; padding:9px 10px 10px; background:var(--surface); }
+.preset__title{ display:block; font-size:11.5px; font-weight:600; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.preset__bar{ display:flex; height:7px; margin-top:8px; border-radius:99px; overflow:hidden; border:1px solid rgba(0,0,0,.05); }
+.preset__bar i{ display:block; height:100%; }
+
+.reference{
+  margin-top:18px; padding:16px;
+  display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); gap:20px;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:18px;
+  animation:fadeUp .35s ease both;
+}
+@keyframes fadeUp{ from{ opacity:0; transform:translateY(6px); } to{ opacity:1; transform:none; } }
+.reference__media{
+  position:relative; aspect-ratio:16/10; border-radius:13px; overflow:hidden;
+  border:1px solid rgba(0,0,0,.07); background:var(--surface-3);
+}
+.reference__media svg{ width:100%; height:100%; display:block; }
+.reference__media img{ width:100%; height:100%; object-fit:cover; display:block; cursor:crosshair; }
+.reference__media .media-hint{
+  position:absolute; left:8px; bottom:8px;
+  padding:5px 9px; border-radius:8px;
+  background:rgba(28,22,18,.55); color:#F7F1E8;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+  font-size:10px; font-weight:500; letter-spacing:.02em;
+}
+.reference__body{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.reference__title{ font-family:var(--serif); font-size:19px; font-weight:600; color:var(--ink); }
+.reference__swatches{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.ref-swatch{
+  display:flex; align-items:center; gap:9px; padding:8px;
+  border:1px solid var(--line); border-radius:12px; background:var(--surface);
+  transition:border-color .16s ease, transform .16s ease, box-shadow .16s ease;
+  text-align:left; min-width:0;
+}
+.ref-swatch:hover{ border-color:var(--accent); transform:translateY(-1px); box-shadow:var(--shadow-sm); }
+.ref-swatch__chip{ width:26px; height:26px; border-radius:8px; flex:0 0 auto; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+.ref-swatch__meta{ display:flex; flex-direction:column; min-width:0; line-height:1.25; }
+.ref-swatch__meta b{ font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-3); font-weight:700; }
+.ref-swatch__meta span{ font-family:var(--mono); font-size:11px; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.reference__actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:auto; }
+
+/* ============================================================
+   ПАНЕЛЬ УПРАВЛЕНИЯ
+   ============================================================ */
+.controls{ padding:20px; display:grid; gap:20px; }
+.field{ display:grid; gap:9px; }
+.field__head{ display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.field__label{ font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); }
+
+.segmented{ display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px; background:var(--surface-3); border:1px solid var(--line); border-radius:16px; }
+.seg{
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  padding:11px 8px; border-radius:12px; border:1px solid transparent;
+  background:transparent; color:var(--ink-3);
+  font-size:12px; font-weight:600;
+  transition:all .18s ease;
+}
+.seg em{ font-style:normal; font-weight:700; color:var(--ink-3); }
+.seg:hover{ color:var(--ink); }
+.seg.is-active{
+  background:var(--surface); color:var(--ink);
+  border-color:rgba(195,154,99,.55);
+  box-shadow:0 2px 8px rgba(72,52,35,.09), inset 0 1px 0 #fff;
+}
+.seg.is-active em{ color:var(--accent); }
+
+.hex-badge{
+  font-family:var(--mono); font-size:11.5px; font-weight:600; letter-spacing:.05em;
+  color:var(--accent-deep); background:var(--accent-soft);
+  border:1px solid #EFD8C8; border-radius:8px; padding:4px 9px;
+}
+.picker-row{ display:flex; align-items:center; gap:10px; }
+.swatch-lg{
+  position:relative; width:62px; height:62px; flex:0 0 auto; border-radius:19px; cursor:pointer;
+  background:var(--anchor,#E2DAD0);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.11), inset 0 2px 6px rgba(255,255,255,.28), 0 10px 22px -14px rgba(60,40,24,.9);
+  transition:transform .16s ease;
+}
+.swatch-lg:hover{ transform:translateY(-1px); }
+.swatch-lg input[type="color"]{
+  position:absolute; inset:0; width:100%; height:100%; padding:0; border:0;
+  opacity:0; cursor:pointer; border-radius:inherit;
+}
+.swatch-lg__pencil{
+  position:absolute; right:-4px; bottom:-4px; width:22px; height:22px; border-radius:50%;
+  background:var(--surface); border:1px solid var(--line);
+  display:grid; place-items:center; color:var(--ink-2);
+  box-shadow:var(--shadow-xs); pointer-events:none;
+}
+.swatch-lg__pencil svg{ width:11px; height:11px; }
+.hex-input{
+  flex:1 1 auto; min-width:0; width:100%;
+  padding:13px 14px;
+  font-family:var(--mono); font-size:14px; font-weight:500; letter-spacing:.09em; text-transform:uppercase;
+  color:var(--ink); background:var(--surface-2);
+  border:1px solid var(--line-2); border-radius:14px;
+  transition:border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+.hex-input:hover{ border-color:#CBB9A3; }
+.hex-input:focus{ outline:none; background:#fff; border-color:var(--accent); box-shadow:0 0 0 3px rgba(166,91,60,.13); }
+.hex-input.is-invalid{ border-color:#B3402E; box-shadow:0 0 0 3px rgba(179,64,46,.12); }
+
+.oklch{
+  padding:15px 15px 13px; border-radius:16px;
+  background:linear-gradient(180deg,#FCFAF7,#F8F3EC);
+  border:1px solid var(--line);
+  display:grid; gap:15px;
+}
+.oklch__head{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.oklch__head .eyebrow{ color:var(--ink-2); }
+.oklch__hex{ font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--accent-deep); }
+
+.slider{ display:grid; gap:7px; }
+.slider__row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+.slider__row label{ font-size:12px; font-weight:600; color:var(--ink-2); }
+.slider__row label span{ font-weight:400; color:var(--ink-3); }
+.slider__val{ font-family:var(--mono); font-size:11.5px; font-weight:600; color:var(--ink); }
+.slider__scale{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:9.5px; color:var(--ink-3); opacity:.8; }
+
+input[type="range"]{
+  -webkit-appearance:none; appearance:none;
+  width:100%; height:24px; margin:0; padding:0;
+  background:transparent; cursor:grab;
+}
+input[type="range"]:active{ cursor:grabbing; }
+input[type="range"]::-webkit-slider-runnable-track{
+  height:9px; border-radius:99px;
+  background:var(--track,#ddd);
+  box-shadow:inset 0 0 0 1px rgba(60,40,24,.14), inset 0 1px 2px rgba(0,0,0,.10);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none; appearance:none;
+  width:22px; height:22px; margin-top:-7px; border-radius:50%;
+  background:var(--thumb,#fff);
+  border:3px solid #fff;
+  box-shadow:0 0 0 1px rgba(60,40,24,.22), 0 3px 8px rgba(60,40,24,.28);
+  transition:transform .12s ease;
+}
+input[type="range"]:active::-webkit-slider-thumb{ transform:scale(1.1); }
+input[type="range"]::-moz-range-track{
+  height:9px; border-radius:99px; background:var(--track,#ddd);
+  box-shadow:inset 0 0 0 1px rgba(60,40,24,.14);
+}
+input[type="range"]::-moz-range-thumb{
+  width:18px; height:18px; border-radius:50%;
+  background:var(--thumb,#fff); border:3px solid #fff;
+  box-shadow:0 0 0 1px rgba(60,40,24,.22), 0 3px 8px rgba(60,40,24,.28);
+}
+
+.harmony-grid{ display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.harm{
+  display:grid; gap:6px; padding:11px 12px 12px; text-align:left;
+  background:var(--surface-2); border:1px solid var(--line); border-radius:14px;
+  transition:all .18s ease;
+}
+.harm:hover{ border-color:var(--line-2); background:#fff; transform:translateY(-1px); box-shadow:var(--shadow-xs); }
+.harm.is-active{ border-color:var(--accent); background:#fff; box-shadow:0 0 0 3px rgba(166,91,60,.10); }
+.harm__bars{ display:flex; height:6px; border-radius:99px; overflow:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.06); }
+.harm__bars i{ display:block; height:100%; }
+.harm__title{ font-size:12px; font-weight:600; color:var(--ink); }
+.harm__sub{ font-size:10px; color:var(--ink-3); }
+
+/* ============================================================
+   МАКЕТ ИНТЕРЬЕРА
+   ============================================================ */
+.room{ overflow:hidden; }
+.room__head{ display:flex; align-items:center; justify-content:space-between; gap:14px; padding:16px 18px 13px; }
+.room__title{ display:flex; align-items:center; gap:10px; }
+.room__title svg{ width:19px; height:19px; color:var(--accent); }
+.badge{
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 10px; border-radius:99px;
+  font-size:9.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase;
+}
+.badge--live{ color:#7E5A16; background:#FBF1D9; border:1px solid #EFDCAE; }
+.badge--live::before{ content:""; width:5px; height:5px; border-radius:50%; background:#C48A20; animation:pulse 2.4s ease-in-out infinite; }
+@keyframes pulse{ 0%,100%{ opacity:1; } 50%{ opacity:.3; } }
+
+.room__canvas{ position:relative; padding:0 10px 10px; }
+.room__frame{
+  position:relative; border-radius:16px; overflow:hidden;
+  background:var(--surface-3); border:1px solid rgba(60,40,24,.10);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6), 0 14px 30px -24px rgba(60,40,24,.6);
+  aspect-ratio:4/3;
+}
+.room__frame svg{ display:block; width:100%; height:100%; }
+.room__frame::after{
+  content:"";
+  position:absolute; inset:0; pointer-events:none;
+  opacity:.06;
+  mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.room__legend{
+  position:absolute; left:16px; bottom:16px;
+  display:flex; gap:5px; padding:5px;
+  border-radius:11px; background:rgba(255,255,255,.72);
+  -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 4px 14px rgba(48,32,20,.16);
+}
+.room__legend span{
+  display:inline-flex; align-items:center; gap:5px;
+  padding:3px 7px; border-radius:7px;
+  font-size:9px; font-weight:700; letter-spacing:.06em; color:var(--ink);
+}
+.room__legend i{ width:7px; height:7px; border-radius:2px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.15); }
+
+/* ============================================================
+   КАРТОЧКИ ПАЛИТРЫ
+   ============================================================ */
+.cards{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.pcard{
+  display:flex; flex-direction:column;
+  background:var(--surface); border:1px solid var(--line); border-radius:18px;
+  overflow:hidden; box-shadow:var(--shadow-sm);
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+.pcard:hover{ transform:translateY(-2px); box-shadow:var(--shadow); }
+.pcard.is-anchor{ border-color:var(--accent); box-shadow:0 0 0 3px rgba(166,91,60,.10), var(--shadow-sm); }
+.pcard__color{
+  position:relative; height:112px; margin:9px 9px 0; border-radius:12px;
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.08), inset 0 1px 0 rgba(255,255,255,.2);
+  transition:background-color .12s linear;
+}
+.pcard__share{
+  position:absolute; top:8px; left:8px;
+  padding:3px 8px; border-radius:7px;
+  background:rgba(255,255,255,.9); color:#2B2521;
+  font-size:10px; font-weight:800; letter-spacing:.04em;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.pcard__mark{
+  position:absolute; top:8px; right:8px; display:none; padding:3px 8px; border-radius:7px;
+  background:rgba(28,22,18,.62); color:#FFF8F1;
+  font-size:9px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+  -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+}
+.pcard.is-anchor .pcard__mark{ display:block; }
+.pcard__body{ padding:12px 14px 14px; display:flex; flex-direction:column; gap:3px; flex:1; }
+.pcard__role{ font-size:9.5px; font-weight:700; letter-spacing:.13em; text-transform:uppercase; color:var(--accent); }
+.pcard__hex{ font-family:var(--mono); font-size:18px; font-weight:600; letter-spacing:.04em; color:var(--ink); margin-top:2px; }
+.pcard__name{ font-size:12px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.pcard__codes{ display:grid; gap:4px; margin:9px 0 0; padding-top:9px; border-top:1px dashed var(--line-2); }
+.pcard__codes > div{ display:flex; align-items:baseline; justify-content:space-between; gap:8px; }
+.pcard__codes dt{ font-size:9.5px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-3); }
+.pcard__codes dd{ margin:0; font-family:var(--mono); font-size:11px; color:var(--ink); white-space:nowrap; }
+.pcard .btn{ margin-top:11px; padding:8px 10px; font-size:11px; border-radius:10px; }
+
+/* ============================================================
+   СОВЕТ
+   ============================================================ */
+.advice{ padding:18px; display:grid; gap:12px; }
+.advice__head{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.advice__title{ display:flex; align-items:center; gap:9px; }
+.advice__title svg{ width:17px; height:17px; color:var(--brass); }
+.tag{
+  padding:5px 11px; border-radius:99px;
+  background:var(--accent-soft); border:1px solid #EFD8C8;
+  font-size:10.5px; font-weight:700; letter-spacing:.04em; color:var(--accent-deep);
+  white-space:nowrap;
+}
+.advice__text{ font-size:13px; line-height:1.62; color:var(--ink-2); margin:0; }
+.advice__stats{ display:flex; flex-wrap:wrap; gap:8px; }
+.stat{
+  display:inline-flex; align-items:baseline; gap:6px;
+  padding:6px 10px; border-radius:9px;
+  background:var(--surface-3); border:1px solid var(--line);
+  font-size:10.5px; color:var(--ink-3);
+}
+.stat b{ font-family:var(--mono); font-size:11px; font-weight:600; color:var(--ink); }
+.advice__grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; padding-top:12px; border-top:1px solid var(--line); }
+.advice__grid strong{ display:block; margin-bottom:3px; font-size:10px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); }
+.advice__grid span{ font-size:12px; line-height:1.5; color:var(--ink-2); }
+
+/* ============================================================
+   ЭКСПОРТ
+   ============================================================ */
+.export{
+  position:relative; overflow:hidden;
+  display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+  padding:26px 28px; border-radius:var(--r);
+  background:
+    radial-gradient(600px 220px at 92% 0%, rgba(195,154,99,.22), transparent 70%),
+    linear-gradient(135deg,#FFFDFA 0%, #FBF4EB 52%, #F4E9DC 100%);
+  border:1px solid var(--line-2);
+  box-shadow:var(--shadow);
+}
+.export::after{
+  content:""; position:absolute; right:-70px; bottom:-110px; width:280px; height:280px; border-radius:50%;
+  border:1px solid rgba(166,91,60,.16);
+  box-shadow:0 0 0 34px rgba(166,91,60,.05), 0 0 0 70px rgba(166,91,60,.03);
+  pointer-events:none;
+}
+.export__text{ display:grid; gap:6px; max-width:560px; position:relative; z-index:1; }
+.export__actions{ display:flex; gap:10px; flex-wrap:wrap; position:relative; z-index:1; }
+
+/* ============================================================
+   ФУТЕР
+   ============================================================ */
+.footer{
+  margin-top:auto; padding:22px 0 26px;
+  border-top:1px solid rgba(220,205,187,.8);
+  background:linear-gradient(180deg, rgba(253,251,247,0), rgba(253,251,247,.75));
+}
+.footer__inner{ display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.footer p{ margin:0; font-size:12px; color:var(--ink-3); letter-spacing:.01em; }
+.footer__meta{ font-size:10px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); opacity:.85; }
+
+/* ============================================================
+   ТОСТ
+   ============================================================ */
+.toast{
+  position:fixed; right:22px; bottom:22px; z-index:90;
+  display:flex; align-items:center; gap:10px;
+  padding:12px 16px; border-radius:14px;
+  background:rgba(43,37,33,.96); color:#FBF6EF;
+  font-size:12px; font-weight:500;
+  box-shadow:0 18px 40px -18px rgba(28,20,14,.8);
+  transform:translateY(14px); opacity:0; pointer-events:none;
+  transition:transform .28s cubic-bezier(.2,.7,.3,1), opacity .28s ease;
+  max-width:calc(100vw - 44px);
+}
+.toast.is-visible{ transform:none; opacity:1; }
+.toast svg{ width:16px; height:16px; color:#E8C79A; flex:0 0 auto; }
+
+/* ============================================================
+   АДАПТИВ
+   ============================================================ */
+@media (max-width:1120px){
+  .workspace{ grid-template-columns:1fr; }
+  .preset-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media (max-width:860px){
+  .wrap{ padding:0 16px; }
+  .legend{ display:none; }
+  .reference{ grid-template-columns:1fr; }
+  .cards{ grid-template-columns:1fr; }
+  .pcard{ flex-direction:row; align-items:stretch; }
+  .pcard__color{ width:104px; height:auto; min-height:118px; margin:9px 0 9px 9px; }
+  .pcard__body{ padding:11px 13px 12px; }
+  .pcard .btn{ margin-top:8px; }
+  .advice__grid{ grid-template-columns:1fr; }
+  .export{ padding:22px; }
+}
+@media (max-width:620px){
+  .topbar__inner{ height:66px; gap:12px; }
+  .brand__mark{ width:42px; height:42px; border-radius:13px; }
+  .brand__title{ font-size:18px; letter-spacing:.07em; }
+  .brand__sub{ font-size:8.5px; letter-spacing:.1em; }
+  .preset-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .section--presets{ padding:18px 16px 16px; }
+  .controls{ padding:16px; }
+  .h2{ font-size:24px; }
+  .reference__swatches{ grid-template-columns:1fr; }
+  .export{ padding:20px; }
+  .export__actions{ width:100%; }
+  .export__actions .btn{ flex:1 1 auto; }
+  .footer__inner{ justify-content:center; text-align:center; }
+  .toast{ left:16px; right:16px; bottom:16px; }
+  .room__legend{ display:none; }
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ИКОНКИ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path class="icon-line" d="M5 19.5C5 11.5 11 5 20 4.5c.5 9-5.5 15-13.5 15Z"/><path class="icon-line" d="M4.5 20c2.5-4.6 6.4-8.4 11.5-10.6"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path class="icon-line" d="M12 16.5V4.5"/><path class="icon-line" d="m7 9.5 5-5 5 5"/><path class="icon-line" d="M4 16v3a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-3"/></symbol>
+    <symbol id="i-dropper" viewBox="0 0 24 24"><path class="icon-line" d="m16.5 3.5 4 4"/><path class="icon-line" d="M19 6 10 15l-1.5 4.5L4 21l1.5-4.5L14.5 7.5"/><path class="icon-line" d="m13 5.5 5.5 5.5"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle class="icon-line" cx="12" cy="12" r="8.5"/><path class="icon-line" d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path class="icon-line" d="M12 20.5a8.5 8.5 0 1 1 0-17c4.6 0 8.1 3 8.1 6.5 0 2-1.5 3.4-3.4 3.4h-2.3a1.9 1.9 0 0 0-1.3 3.3c.4.5.4 1.2.1 1.8-.4.9-1.2 2-1.2 2Z"/><circle cx="8.5" cy="10" r="1.1" fill="currentColor"/><circle cx="11.5" cy="7.2" r="1.1" fill="currentColor"/><circle cx="15.4" cy="8.4" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-couch" viewBox="0 0 24 24"><path class="icon-line" d="M4 12V8.5A2.5 2.5 0 0 1 6.5 6h11A2.5 2.5 0 0 1 20 8.5V12"/><path class="icon-line" d="M3 12.5a2 2 0 0 1 2 2V17h14v-2.5a2 2 0 1 1 2 0V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-1.5a2 2 0 0 1 1-2Z"/><path class="icon-line" d="M6 20v1.5M18 20v1.5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path class="icon-line" d="m12 3.5 1.7 4.6 4.6 1.7-4.6 1.7L12 16l-1.7-4.5-4.6-1.7 4.6-1.7L12 3.5Z"/><path class="icon-line" d="M18.5 15.5 19.4 18l2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path class="icon-line" d="M12 3.5v11.5"/><path class="icon-line" d="m7 10.5 5 5 5-5"/><path class="icon-line" d="M4 19.5h16"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect class="icon-line" x="9" y="9" width="11" height="11" rx="2.5"/><path class="icon-line" d="M15 6.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="icon-line" d="m4.5 12.5 5 5L20 6.5"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect class="icon-line" x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path class="icon-line" d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle class="icon-line" cx="15" cy="8" r="2.2"/><circle class="icon-line" cx="9" cy="16" r="2.2"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path class="icon-line" d="m15 5 4 4L8 20l-5 1 1-5L15 5Z"/><path class="icon-line" d="m13 7 4 4"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path class="icon-line" d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect class="icon-line" x="3.5" y="4.5" width="17" height="15" rx="3"/><circle class="icon-line" cx="8.8" cy="9.8" r="1.8"/><path class="icon-line" d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+  </defs>
+</svg>
+
+<!-- ================= ХЕДЕР ================= -->
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="#top" aria-label="Студия палитры — на главную">
+      <span class="brand__mark">
+        <img src="logo.png" alt="" onerror="this.style.display='none';this.parentNode.innerHTML='&lt;span class=&quot;monogram&quot;&gt;ДИ&lt;/span&gt;'">
+      </span>
+      <span>
+        <span class="brand__title">Студия палитры</span>
+        <span class="brand__sub">Вдохновлено природой · 60–30–10</span>
+      </span>
+    </a>
+    <div class="legend" aria-label="Текущая палитра">
+      <span class="legend__item"><i class="dot" data-role="60"></i>60% основа</span>
+      <span class="legend__item"><i class="dot" data-role="30"></i>30% мебель</span>
+      <span class="legend__item"><i class="dot" data-role="10"></i>10% акцент</span>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- ================= ПРИРОДНЫЕ РЕФЕРЕНСЫ ================= -->
+    <section class="panel section section--presets" aria-labelledby="presets-title">
+      <div class="panel__head">
+        <div>
+          <div class="eyebrow"><svg aria-hidden="true"><use href="#i-leaf"/></svg> Природные референсы</div>
+          <h2 class="h2" id="presets-title" style="margin-top:6px">Коллекции палитр из снимков природы</h2>
+          <p class="hint" style="margin-top:6px">Готовые сочетания, собранные из леса, заката и моря. Нажмите на карточку — палитра применится мгновенно.</p>
+        </div>
+        <div class="head-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="file" id="image-upload" accept="image/*" hidden>
+          <button class="btn btn--ghost" id="btn-upload" type="button">
+            <svg aria-hidden="true"><use href="#i-upload"/></svg> Загрузить своё фото
+          </button>
+          <button class="btn btn--ghost" id="btn-eyedropper" type="button" title="Пипетка: взять цвет с экрана">
+            <svg aria-hidden="true"><use href="#i-dropper"/></svg> Пипетка
+          </button>
+        </div>
+      </div>
+
+      <div class="preset-grid" id="nature-presets-container"></div>
+
+      <div class="reference" id="reference" hidden>
+        <div class="reference__media" id="reference-media"></div>
+        <div class="reference__body">
+          <div class="reference__title" id="reference-title">Анализ референса</div>
+          <p class="hint" id="reference-note">Кликните по оттенку, чтобы взять его за основу.</p>
+          <div class="reference__swatches" id="extracted-swatches"></div>
+          <div class="reference__actions">
+            <button class="btn" id="btn-close-reference" type="button">
+              <svg aria-hidden="true"><use href="#i-close"/></svg> Скрыть референс
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= РАБОЧАЯ ОБЛАСТЬ ================= -->
+    <div class="workspace">
+
+      <!-- ЛЕВАЯ КОЛОНКА: УПРАВЛЕНИЕ -->
+      <section class="panel controls" aria-label="Настройки палитры">
+
+        <div class="field">
+          <div class="field__head">
+            <span class="field__label">Точка отсчёта гармонии</span>
+          </div>
+          <div class="segmented" role="group" aria-label="Режим подбора">
+            <button class="seg is-active" id="mode-60" type="button" aria-pressed="true">
+              <i class="dot" data-role="60"></i><span>От стен <em>60%</em></span>
+            </button>
+            <button class="seg" id="mode-10" type="button" aria-pressed="false">
+              <i class="dot" data-role="10"></i><span>От акцента <em>10%</em></span>
+            </button>
+          </div>
+          <p class="hint" id="mode-description">Вы задаёте цвет стен — основу 60%. Алгоритм подбирает мебель (30%) и акцент (10%) по правилам цветового круга.</p>
+        </div>
+
+        <div class="field">
+          <div class="field__head">
+            <label class="field__label" id="picker-label" for="base-hex-input">Цвет стен · 60%</label>
+            <span class="hex-badge" id="base-hex-display">#E2DAD0</span>
+          </div>
+          <div class="picker-row">
+            <label class="swatch-lg" id="anchor-swatch" title="Открыть системный выбор цвета">
+              <input type="color" id="base-color-picker" value="#e2dad0" aria-label="Выбрать цвет основы">
+              <span class="swatch-lg__pencil" aria-hidden="true"><svg><use href="#i-pencil"/></svg></span>
+            </label>
+            <input class="hex-input" id="base-hex-input" type="text" value="#E2DAD0" maxlength="7" spellcheck="false" autocomplete="off" aria-label="HEX-код основы">
+            <button class="btn btn--icon" id="btn-random" type="button" title="Случайная база" aria-label="Случайная база">
+              <svg aria-hidden="true"><use href="#i-dice"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="oklch">
+          <div class="oklch__head">
+            <span class="eyebrow"><svg aria-hidden="true"><use href="#i-sliders"/></svg> OKLCH</span>
+            <span class="oklch__hex" id="oklch-hex">#E2DAD0</span>
+          </div>
+
+          <div class="slider">
+            <div class="slider__row">
+              <label for="oklch-l">L — светлота</label>
+              <output class="slider__val" id="oklch-l-value" for="oklch-l">0.880</output>
+            </div>
+            <input id="oklch-l" type="range" min="0" max="1" step="0.002" value="0.88" aria-describedby="oklch-note">
+            <div class="slider__scale"><span>0</span><span>0.5</span><span>1</span></div>
+          </div>
+
+          <div class="slider">
+            <div class="slider__row">
+              <label for="oklch-c">C — цветность</label>
+              <output class="slider__val" id="oklch-c-value" for="oklch-c">0.018</output>
+            </div>
+            <input id="oklch-c" type="range" min="0" max="0.4" step="0.001" value="0.018">
+            <div class="slider__scale"><span>0</span><span id="oklch-c-max">макс. 0.120</span><span>0.4</span></div>
+          </div>
+
+          <div class="slider">
+            <div class="slider__row">
+              <label for="oklch-h">H — цветовой тон</label>
+              <output class="slider__val" id="oklch-h-value" for="oklch-h">72°</output>
+            </div>
+            <input id="oklch-h" type="range" min="0" max="360" step="1" value="72">
+            <div class="slider__scale"><span>0°</span><span>180°</span><span>360°</span></div>
+          </div>
+
+          <p class="hint" id="oklch-note" style="font-size:11px">Цветность автоматически ограничивается гаммой sRGB для выбранных L и H — цвет остаётся печатным.</p>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Гармония цветового круга</span>
+          <div class="harmony-grid" id="harmony-buttons">
+            <button class="harm" id="harm-monochrome" type="button" aria-pressed="false">
+              <span class="harm__bars" data-bars="monochrome"></span>
+              <span class="harm__title">Монохром</span>
+              <span class="harm__sub">Спокойствие одного тона</span>
+            </button>
+            <button class="harm is-active" id="harm-complementary" type="button" aria-pressed="true">
+              <span class="harm__bars" data-bars="complementary"></span>
+              <span class="harm__title">Комплемент</span>
+              <span class="harm__sub">Энергичный контраст</span>
+            </button>
+            <button class="harm" id="harm-triad" type="button" aria-pressed="false">
+              <span class="harm__bars" data-bars="triad"></span>
+              <span class="harm__title">Триада</span>
+              <span class="harm__sub">Богатый аккорд</span>
+            </button>
+            <button class="harm" id="harm-tetrad" type="button" aria-pressed="false">
+              <span class="harm__bars" data-bars="tetrad"></span>
+              <span class="harm__title">Тетрада</span>
+              <span class="harm__sub">Четырёхцветный баланс</span>
+            </button>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ПРАВАЯ КОЛОНКА: МАКЕТ, КАРТОЧКИ, СОВЕТ -->
+      <div class="col">
+
+        <section class="panel room" aria-labelledby="room-title">
+          <div class="room__head">
+            <div class="room__title">
+              <svg aria-hidden="true"><use href="#i-couch"/></svg>
+              <h2 class="h3" id="room-title">Макет интерьера</h2>
+            </div>
+            <span class="badge badge--live">Live · 60–30–10</span>
+          </div>
+          <div class="room__canvas">
+            <div class="room__frame">
+              <svg id="room-svg" viewBox="0 0 800 600" role="img" aria-label="Гостиная: стены, диван, торшер и декор в выбранной палитре">
+                <defs>
+                  <linearGradient id="g-ceil" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="s-ceil-1" offset="0" stop-color="#FCF9F3"/>
+                    <stop id="s-ceil-2" offset="1" stop-color="#EEE5D9"/>
+                  </linearGradient>
+                  <linearGradient id="g-wall" x1="0" y1="0" x2=".08" y2="1">
+                    <stop id="s-wall-1" offset="0" stop-color="#F4EEE5"/>
+                    <stop id="s-wall-2" offset="1" stop-color="#E1D6C6"/>
+                  </linearGradient>
+                  <linearGradient id="g-wall-light" x1="1" y1=".02" x2=".02" y2=".98">
+                    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".42"/>
+                    <stop offset=".4" stop-color="#FFFFFF" stop-opacity=".05"/>
+                    <stop offset="1" stop-color="#3A2A1C" stop-opacity=".18"/>
+                  </linearGradient>
+                  <radialGradient id="g-wall-shadow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#2A1C10" stop-opacity=".18"/>
+                    <stop offset=".65" stop-color="#2A1C10" stop-opacity=".06"/>
+                    <stop offset="1" stop-color="#2A1C10" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="g-floor" x1="0" y1="0" x2=".12" y2="1">
+                    <stop id="s-floor-1" offset="0" stop-color="#C6AE8D"/>
+                    <stop id="s-floor-2" offset="1" stop-color="#A48866"/>
+                  </linearGradient>
+                  <linearGradient id="g-base" x1="0" y1="0" x2="0" y2="1">
+                    <stop id="s-base-1" offset="0" stop-color="#FAF5ED"/>
+                    <stop id="s-base-2" offset="1" stop-color="#E3D7C6"/>
+                  </linearGradient>
+                  <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#A6C9E3"/>
+                    <stop offset=".42" stop-color="#CFE2E4"/>
+                    <stop offset=".68" stop-color="#EFE1C5"/>
+                    <stop offset="1" stop-color="#E4CFA9"/>
+                  </linearGradient>
+                  <radialGradient id="g-window-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#FFFDF2" stop-opacity=".9"/>
+                    <stop offset=".55" stop-color="#FFF9E8" stop-opacity=".28"/>
+                    <stop offset="1" stop-color="#FFF9E8" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="g-reveal" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#2E2013" stop-opacity=".2"/>
+                    <stop offset=".16" stop-color="#2E2013" stop-opacity="0"/>
+                  </linearGradient>
+                  <linearGradient id="g-sofa-back" x1="0" y1="0" x2=".14" y2="1">
+                    <stop id="s-back-1" offset="0" stop-color="#B1BCA6"/>
+                    <stop id="s-back-2" offset="1" stop-color="#87957B"/>
+                  </linearGradient>
+                  <linearGradient id="g-cushion" x1="0" y1="0" x2=".26" y2="1">
+                    <stop id="s-cushion-1" offset="0" stop-color="#BDC8B2"/>
+                    <stop id="s-cushion-2" offset="1" stop-color="#97A48C"/>
+                  </linearGradient>
+                  <linearGradient id="g-seat" x1="0" y1="0" x2=".08" y2="1">
+                    <stop id="s-seat-1" offset="0" stop-color="#B4BFA9"/>
+                    <stop id="s-seat-2" offset="1" stop-color="#849276"/>
+                  </linearGradient>
+                  <linearGradient id="g-arm" x1="0" y1="0" x2="1" y2="1">
+                    <stop id="s-arm-1" offset="0" stop-color="#A9B59E"/>
+                    <stop id="s-arm-2" offset="1" stop-color="#75836A"/>
+                  </linearGradient>
+                  <linearGradient id="g-rug" x1="0" y1="0" x2=".2" y2="1">
+                    <stop id="s-rug-1" offset="0" stop-color="#D9DFCF"/>
+                    <stop id="s-rug-2" offset="1" stop-color="#C2CBB5"/>
+                  </linearGradient>
+                  <linearGradient id="g-curtain" x1="0" y1="0" x2="1" y2="0">
+                    <stop id="s-cur-1" offset="0" stop-color="#A2AF97"/>
+                    <stop id="s-cur-2" offset=".5" stop-color="#C0CAB6"/>
+                    <stop id="s-cur-3" offset="1" stop-color="#8F9C84"/>
+                  </linearGradient>
+                  <linearGradient id="g-pillow" x1="0" y1="0" x2=".4" y2="1">
+                    <stop id="s-pil-1" offset="0" stop-color="#D68F73"/>
+                    <stop id="s-pil-2" offset="1" stop-color="#B86950"/>
+                  </linearGradient>
+                  <linearGradient id="g-accent" x1="0" y1="0" x2=".45" y2="1">
+                    <stop id="s-acc-1" offset="0" stop-color="#D2846B"/>
+                    <stop id="s-acc-2" offset="1" stop-color="#AA5E46"/>
+                  </linearGradient>
+                  <linearGradient id="g-throw" x1="0" y1="0" x2=".25" y2="1">
+                    <stop id="s-throw-1" offset="0" stop-color="#E2AC95"/>
+                    <stop id="s-throw-2" offset="1" stop-color="#C88A72"/>
+                  </linearGradient>
+                  <linearGradient id="g-frame" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#F3EADD"/>
+                    <stop offset="1" stop-color="#D6C7B2"/>
+                  </linearGradient>
+                  <linearGradient id="g-art" x1="0" y1="0" x2=".55" y2="1">
+                    <stop offset="0" stop-color="#FDF9F1"/>
+                    <stop offset="1" stop-color="#F0E6D6"/>
+                  </linearGradient>
+                  <linearGradient id="g-lampshade" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#DFC8A1"/>
+                    <stop offset=".45" stop-color="#FAEED3"/>
+                    <stop offset="1" stop-color="#D6BC93"/>
+                  </linearGradient>
+                  <linearGradient id="g-wood" x1="0" y1="0" x2=".55" y2="1">
+                    <stop offset="0" stop-color="#B4916A"/>
+                    <stop offset="1" stop-color="#876747"/>
+                  </linearGradient>
+                  <linearGradient id="g-pot" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#C3AF95"/>
+                    <stop offset=".42" stop-color="#E1D2BB"/>
+                    <stop offset="1" stop-color="#B29D82"/>
+                  </linearGradient>
+                  <radialGradient id="g-lamp-glow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#FFD9A0" stop-opacity=".46"/>
+                    <stop offset="1" stop-color="#FFD9A0" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="g-soft-shadow" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#2A1C10" stop-opacity=".34"/>
+                    <stop offset=".55" stop-color="#2A1C10" stop-opacity=".14"/>
+                    <stop offset="1" stop-color="#2A1C10" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="g-floor-light" cx=".5" cy=".5" r=".5">
+                    <stop offset="0" stop-color="#FFF6DF" stop-opacity=".5"/>
+                    <stop offset="1" stop-color="#FFF6DF" stop-opacity="0"/>
+                  </radialGradient>
+                  <radialGradient id="g-vignette" cx=".5" cy=".44" r=".78">
+                    <stop offset=".5" stop-color="#241407" stop-opacity="0"/>
+                    <stop offset="1" stop-color="#241407" stop-opacity=".24"/>
+                  </radialGradient>
+                  <clipPath id="clip-floor"><rect x="0" y="470" width="800" height="130"/></clipPath>
+                  <clipPath id="clip-window"><path d="M570 452V186a62 62 0 0 1 124 0v266Z"/></clipPath>
+                  <filter id="soft-blur" x="-30%" y="-30%" width="170%" height="170%">
+                    <feGaussianBlur stdDeviation="7"/>
+                  </filter>
+                </defs>
+
+                <!-- потолок и стены -->
+                <rect x="0" y="0" width="800" height="48" fill="url(#g-ceil)"/>
+                <rect x="0" y="44" width="800" height="6" fill="#FFFFFF" opacity=".45"/>
+                <rect x="0" y="50" width="800" height="6" fill="#241407" opacity=".07"/>
+                <rect x="0" y="56" width="800" height="396" fill="url(#g-wall)"/>
+                <rect x="0" y="56" width="800" height="396" fill="url(#g-wall-light)"/>
+                <ellipse cx="392" cy="356" rx="276" ry="122" fill="url(#g-wall-shadow)"/>
+
+                <!-- окно -->
+                <g>
+                  <ellipse cx="632" cy="300" rx="204" ry="224" fill="url(#g-window-glow)"/>
+                  <path d="M562 452V186a70 70 0 0 1 140 0v266Z" fill="#F1E8DB"/>
+                  <path d="M570 452V186a62 62 0 0 1 124 0v266Z" fill="url(#g-sky)"/>
+                  <g clip-path="url(#clip-window)">
+                    <rect x="560" y="118" width="144" height="336" fill="url(#g-sky)"/>
+                    <circle cx="664" cy="238" r="52" fill="#FFEEC4" opacity=".38"/>
+                    <circle cx="664" cy="238" r="19" fill="#FFF8E6"/>
+                    <path d="M560 366q28-46 60-18 26 24 52-10 18-24 32-4v112H560Z" fill="#AFC0A8" opacity=".6"/>
+                    <path d="M560 400q36-30 70-4 30 24 62-8v64H560Z" fill="#8FA486" opacity=".6"/>
+                    <path d="M560 430q44-20 78 0 28 16 52-6v30H560Z" fill="#758B6D" opacity=".5"/>
+                    <g fill="#68805F" opacity=".42">
+                      <path d="M572 442l11-30 11 30Z"/><path d="M596 446l13-36 13 36Z"/>
+                      <path d="M628 444l12-32 12 32Z"/><path d="M656 446l10-28 10 28Z"/>
+                    </g>
+                    <path d="M560 300q34-22 68-8" fill="none" stroke="#6E8468" stroke-opacity=".4" stroke-width="3"/>
+                    <path d="M560 326q28-14 56-4" fill="none" stroke="#6E8468" stroke-opacity=".26" stroke-width="2"/>
+                  </g>
+                  <path d="M570 452V186a62 62 0 0 1 124 0v266Z" fill="url(#g-reveal)"/>
+                  <path d="M562 452V186a70 70 0 0 1 140 0v266Z" fill="none" stroke="#FBF5EA" stroke-width="9"/>
+                  <path d="M632 132v320" fill="none" stroke="#FBF5EA" stroke-width="6"/>
+                  <path d="M570 292h124" fill="none" stroke="#FBF5EA" stroke-width="6"/>
+                  <rect x="552" y="444" width="160" height="11" rx="4" fill="#F8F1E5"/>
+                  <rect x="552" y="454" width="160" height="5" rx="2" fill="#241407" opacity=".12"/>
+                </g>
+
+                <!-- шторы -->
+                <g>
+                  <rect x="506" y="59" width="252" height="7" rx="3.5" fill="#6E5C45"/>
+                  <circle cx="506" cy="62.5" r="7" fill="#8A7557"/>
+                  <circle cx="758" cy="62.5" r="7" fill="#8A7557"/>
+                  <g fill="#9B8666" opacity=".8">
+                    <circle cx="528" cy="72" r="2.6"/><circle cx="548" cy="72" r="2.6"/><circle cx="568" cy="72" r="2.6"/>
+                    <circle cx="712" cy="72" r="2.6"/><circle cx="732" cy="72" r="2.6"/><circle cx="752" cy="72" r="2.6"/>
+                  </g>
+                  <path d="M520 66c-5 122 8 262 1 386h50c8-126-2-266 5-386Z" fill="url(#g-curtain)"/>
+                  <path d="M536 72c-3 120 6 260 2 376" fill="none" stroke="#241407" stroke-opacity=".13" stroke-width="7"/>
+                  <path d="M552 70c-2 122 4 262 1 380" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="5"/>
+                  <path d="M562 74c-2 118 3 258 1 372" fill="none" stroke="#241407" stroke-opacity=".08" stroke-width="4"/>
+                  <path d="M748 66c6 122-7 262 0 386h-46c-8-126 2-266-5-386Z" fill="url(#g-curtain)"/>
+                  <path d="M732 72c3 120-6 260-2 376" fill="none" stroke="#241407" stroke-opacity=".13" stroke-width="7"/>
+                  <path d="M716 70c2 122-4 262-1 380" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="5"/>
+                  <path d="M704 74c2 118-3 258-1 372" fill="none" stroke="#241407" stroke-opacity=".08" stroke-width="4"/>
+                </g>
+
+                <!-- картина -->
+                <g>
+                  <rect x="152" y="88" width="184" height="196" rx="4" fill="#2A1C10" opacity=".3" filter="url(#soft-blur)"/>
+                  <rect x="140" y="76" width="184" height="196" rx="3" fill="url(#g-frame)"/>
+                  <rect x="140" y="76" width="184" height="196" rx="3" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1"/>
+                  <rect x="152" y="88" width="160" height="172" fill="url(#g-art)"/>
+                  <rect x="166" y="102" width="132" height="144" fill="#FBF6EC"/>
+                  <circle cx="232" cy="164" r="26" fill="url(#g-accent)"/>
+                  <path d="M178 234q44-50 110-22v34H178Z" fill="url(#g-cushion)" opacity=".6"/>
+                  <path d="M178 234q44-50 110-22" fill="none" stroke="#8A7557" stroke-opacity=".42" stroke-width="1.4"/>
+                  <path d="M152 88h160v172H152Z" fill="#FFFFFF" opacity=".08"/>
+                  <path d="M152 88l160 172H152Z" fill="#FFFFFF" opacity=".05"/>
+                </g>
+
+                <!-- плинтус -->
+                <rect x="0" y="452" width="800" height="18" fill="url(#g-base)"/>
+                <rect x="0" y="452" width="800" height="2" fill="#FFFFFF" opacity=".5"/>
+                <rect x="0" y="469" width="800" height="4" fill="#241407" opacity=".14"/>
+
+                <!-- пол -->
+                <rect x="0" y="470" width="800" height="130" fill="url(#g-floor)"/>
+                <g clip-path="url(#clip-floor)">
+                  <g fill="#FFFFFF" opacity=".055">
+                    <path d="M-40 600h100L400 300Z"/>
+                    <path d="M160 600h100L400 300Z"/>
+                    <path d="M360 600h100L400 300Z"/>
+                    <path d="M560 600h100L400 300Z"/>
+                    <path d="M760 600h100L400 300Z"/>
+                  </g>
+                  <g stroke="#3A2A1C" stroke-opacity=".13" stroke-width="1.3" fill="none">
+                    <path d="M-140 600 400 300"/><path d="M-40 600 400 300"/><path d="M60 600 400 300"/>
+                    <path d="M160 600 400 300"/><path d="M260 600 400 300"/><path d="M360 600 400 300"/>
+                    <path d="M460 600 400 300"/><path d="M560 600 400 300"/><path d="M660 600 400 300"/>
+                    <path d="M760 600 400 300"/><path d="M860 600 400 300"/><path d="M960 600 400 300"/>
+                  </g>
+                  <path d="M0 508h800M0 552h800M0 596h800" fill="none" stroke="#3A2A1C" stroke-opacity=".07" stroke-width="1"/>
+                  <path d="M0 470h800v10H0Z" fill="#241407" opacity=".1"/>
+                </g>
+                <ellipse cx="626" cy="548" rx="186" ry="46" fill="url(#g-floor-light)"/>
+
+                <!-- ковёр -->
+                <g>
+                  <ellipse cx="380" cy="536" rx="302" ry="56" fill="url(#g-rug)"/>
+                  <ellipse cx="380" cy="536" rx="302" ry="56" fill="none" stroke="#FFFFFF" stroke-opacity=".24" stroke-width="2"/>
+                  <ellipse cx="380" cy="536" rx="272" ry="48" fill="none" stroke="#241407" stroke-opacity=".1" stroke-width="6"/>
+                  <ellipse cx="380" cy="536" rx="258" ry="44" fill="none" stroke="#FFFFFF" stroke-opacity=".13" stroke-width="1.5"/>
+                  <g fill="none" stroke="#241407" stroke-opacity=".05" stroke-width="1">
+                    <path d="M108 520q272 40 544 0"/>
+                    <path d="M100 536q280 34 560 0"/>
+                    <path d="M108 552q272 32 544 0"/>
+                  </g>
+                </g>
+
+                <!-- диван -->
+                <g>
+                  <ellipse cx="390" cy="472" rx="244" ry="22" fill="url(#g-soft-shadow)"/>
+                  <rect x="190" y="298" width="400" height="110" rx="26" fill="url(#g-sofa-back)"/>
+                  <rect x="202" y="306" width="186" height="94" rx="20" fill="url(#g-cushion)"/>
+                  <rect x="392" y="306" width="186" height="94" rx="20" fill="url(#g-cushion)"/>
+                  <path d="M392 312v82" fill="none" stroke="#241407" stroke-opacity=".1" stroke-width="3"/>
+                  <path d="M212 302h356" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="176" y="382" width="428" height="70" rx="20" fill="url(#g-seat)"/>
+                  <rect x="190" y="388" width="132" height="58" rx="14" fill="url(#g-cushion)"/>
+                  <rect x="328" y="388" width="132" height="58" rx="14" fill="url(#g-cushion)"/>
+                  <rect x="466" y="388" width="126" height="58" rx="14" fill="url(#g-cushion)"/>
+                  <rect x="188" y="442" width="416" height="16" rx="8" fill="url(#g-arm)"/>
+                  <rect x="158" y="334" width="58" height="124" rx="26" fill="url(#g-arm)"/>
+                  <rect x="548" y="334" width="58" height="124" rx="26" fill="url(#g-arm)"/>
+                  <path d="M176 352q12 34 7 82" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M588 354q-10 32-6 78" fill="none" stroke="#FFFFFF" stroke-opacity=".14" stroke-width="4" stroke-linecap="round"/>
+                  <path d="M206 456l-6 28h12l4-28Z" fill="#4A3626"/>
+                  <path d="M574 456l6 28h-12l-4-28Z" fill="#4A3626"/>
+                  <path d="M382 456l-3 24h8l2-24Z" fill="#4A3626" opacity=".5"/>
+                </g>
+
+                <!-- подушки и плед -->
+                <g>
+                  <ellipse cx="264" cy="404" rx="44" ry="10" fill="url(#g-soft-shadow)" opacity=".85"/>
+                  <g transform="rotate(-6 262 372)">
+                    <rect x="228" y="338" width="70" height="66" rx="15" fill="url(#g-pillow)"/>
+                    <rect x="228" y="338" width="70" height="66" rx="15" fill="none" stroke="#FFFFFF" stroke-opacity=".26" stroke-width="2"/>
+                    <path d="M240 350q16-7 32 2" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="3"/>
+                  </g>
+                  <ellipse cx="520" cy="406" rx="40" ry="9" fill="url(#g-soft-shadow)" opacity=".7"/>
+                  <g transform="rotate(5 520 374)">
+                    <rect x="486" y="342" width="66" height="62" rx="14" fill="url(#g-pillow)"/>
+                    <rect x="486" y="342" width="66" height="62" rx="14" fill="none" stroke="#FFFFFF" stroke-opacity=".22" stroke-width="2"/>
+                  </g>
+                  <path d="M552 332q30-4 46 16 10 40 2 88-22 16-48 6-6-52 0-110Z" fill="url(#g-throw)"/>
+                  <path d="M562 340q22 6 32 26 6 30 2 62" fill="none" stroke="#FFFFFF" stroke-opacity=".2" stroke-width="3"/>
+                  <path d="M570 392q18 6 34 2" fill="none" stroke="#241407" stroke-opacity=".08" stroke-width="2"/>
+                  <path d="M578 420q14 4 24 2" fill="none" stroke="#241407" stroke-opacity=".06" stroke-width="2"/>
+                </g>
+
+                <!-- кофейный столик -->
+                <g>
+                  <ellipse cx="380" cy="586" rx="98" ry="16" fill="url(#g-soft-shadow)"/>
+                  <path d="M324 516l-13 66" fill="none" stroke="#6B5138" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M436 516l13 66" fill="none" stroke="#6B5138" stroke-width="7" stroke-linecap="round"/>
+                  <path d="M380 518v62" fill="none" stroke="#6B5138" stroke-width="6" stroke-linecap="round"/>
+                  <ellipse cx="380" cy="517" rx="98" ry="25" fill="#7E603F"/>
+                  <ellipse cx="380" cy="511" rx="98" ry="25" fill="url(#g-wood)"/>
+                  <ellipse cx="380" cy="511" rx="98" ry="25" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
+                  <rect x="328" y="492" width="60" height="9" rx="2" fill="#BCAA90" transform="rotate(-4 358 496)"/>
+                  <rect x="334" y="483" width="50" height="9" rx="2" fill="#8D795C" transform="rotate(3 359 487)"/>
+                  <path d="M404 496q18-5 34 0-3 16-17 16t-17-16Z" fill="#CBB08A"/>
+                  <ellipse cx="421" cy="496" rx="17" ry="3" fill="#E4D0AE"/>
+                </g>
+
+                <!-- торшер -->
+                <g>
+                  <ellipse cx="86" cy="472" rx="44" ry="10" fill="url(#g-soft-shadow)"/>
+                  <ellipse cx="86" cy="196" rx="118" ry="124" fill="url(#g-lamp-glow)"/>
+                  <ellipse cx="86" cy="468" rx="30" ry="7" fill="#4A3A2A"/>
+                  <rect x="84" y="216" width="5" height="252" rx="2.5" fill="#5B4834"/>
+                  <rect x="84" y="216" width="1.6" height="252" fill="#FFFFFF" opacity=".2"/>
+                  <path d="M68 150h36l14 64H54Z" fill="url(#g-lampshade)"/>
+                  <ellipse cx="86" cy="214" rx="30" ry="6.5" fill="#F6E8CD"/>
+                  <ellipse cx="86" cy="150" rx="18" ry="4.5" fill="#E7D3AE"/>
+                  <path d="M72 156v52" fill="none" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="3"/>
+                </g>
+
+                <!-- растение -->
+                <g>
+                  <ellipse cx="760" cy="548" rx="50" ry="12" fill="url(#g-soft-shadow)"/>
+                  <path d="M726 452h70l-9 94h-52Z" fill="url(#g-pot)"/>
+                  <ellipse cx="761" cy="452" rx="35" ry="8" fill="#8A7350"/>
+                  <ellipse cx="761" cy="452" rx="30" ry="6" fill="#6B5537"/>
+                  <g fill="none" stroke="#4E6248" stroke-width="3" stroke-linecap="round">
+                    <path d="M754 452q-14-58-30-86"/>
+                    <path d="M766 452q2-64 16-92"/>
+                    <path d="M760 452q-2-40 0-62"/>
+                  </g>
+                  <ellipse cx="716" cy="352" rx="20" ry="10" fill="#4F6A4C" transform="rotate(-38 716 352)"/>
+                  <ellipse cx="740" cy="330" rx="22" ry="11" fill="#5A7554" transform="rotate(-16 740 330)"/>
+                  <ellipse cx="782" cy="342" rx="20" ry="10" fill="#4F6A4C" transform="rotate(28 782 342)"/>
+                  <ellipse cx="796" cy="372" rx="18" ry="9" fill="#5A7554" transform="rotate(44 796 372)"/>
+                  <ellipse cx="726" cy="392" rx="17" ry="9" fill="#5A7554" transform="rotate(-52 726 392)"/>
+                  <ellipse cx="760" cy="368" rx="18" ry="9" fill="#4F6A4C" transform="rotate(-4 760 368)"/>
+                </g>
+
+                <rect x="0" y="0" width="800" height="600" fill="url(#g-vignette)"/>
+              </svg>
+
+              <div class="room__legend" aria-hidden="true">
+                <span><i data-role="60"></i>стены</span>
+                <span><i data-role="30"></i>мебель</span>
+                <span><i data-role="10"></i>акцент</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- КАРТОЧКИ -->
+        <div class="cards" id="color-cards-container">
+
+          <article class="pcard" data-card="60">
+            <div class="pcard__color" id="card-swatch-60" style="background:#E2DAD0">
+              <span class="pcard__share">60%</span>
+              <span class="pcard__mark">ваш выбор</span>
+            </div>
+            <div class="pcard__body">
+              <div class="pcard__role">Основа · стены и пол</div>
+              <div class="pcard__hex" id="card-hex-60">#E2DAD0</div>
+              <div class="pcard__name" id="card-name-60">Тёплый беж</div>
+              <dl class="pcard__codes">
+                <div><dt>RAL ≈</dt><dd id="card-ral-60">9001</dd></div>
+                <div><dt>NCS ≈</dt><dd id="card-ncs-60">S 1005-Y30R</dd></div>
+              </dl>
+              <button class="btn btn--ghost" type="button" data-copy="60">
+                <svg aria-hidden="true"><use href="#i-copy"/></svg> Скопировать HEX
+              </button>
+            </div>
+          </article>
+
+          <article class="pcard" data-card="30">
+            <div class="pcard__color" id="card-swatch-30" style="background:#8B9A82">
+              <span class="pcard__share">30%</span>
+              <span class="pcard__mark">ваш выбор</span>
+            </div>
+            <div class="pcard__body">
+              <div class="pcard__role">Мебель · текстиль</div>
+              <div class="pcard__hex" id="card-hex-30">#8B9A82</div>
+              <div class="pcard__name" id="card-name-30">Шалфей</div>
+              <dl class="pcard__codes">
+                <div><dt>RAL ≈</dt><dd id="card-ral-30">7033</dd></div>
+                <div><dt>NCS ≈</dt><dd id="card-ncs-30">S 3010-G10Y</dd></div>
+              </dl>
+              <button class="btn btn--ghost" type="button" data-copy="30">
+                <svg aria-hidden="true"><use href="#i-copy"/></svg> Скопировать HEX
+              </button>
+            </div>
+          </article>
+
+          <article class="pcard" data-card="10">
+            <div class="pcard__color" id="card-swatch-10" style="background:#C86D51">
+              <span class="pcard__share">10%</span>
+              <span class="pcard__mark">ваш выбор</span>
+            </div>
+            <div class="pcard__body">
+              <div class="pcard__role">Акцент · декор и арт</div>
+              <div class="pcard__hex" id="card-hex-10">#C86D51</div>
+              <div class="pcard__name" id="card-name-10">Терракота</div>
+              <dl class="pcard__codes">
+                <div><dt>RAL ≈</dt><dd id="card-ral-10">8004</dd></div>
+                <div><dt>NCS ≈</dt><dd id="card-ncs-10">S 2560-Y60R</dd></div>
+              </dl>
+              <button class="btn btn--ghost" type="button" data-copy="10">
+                <svg aria-hidden="true"><use href="#i-copy"/></svg> Скопировать HEX
+              </button>
+            </div>
+          </article>
+
+        </div>
+
+        <!-- СОВЕТ -->
+        <section class="panel advice" aria-labelledby="advice-title">
+          <div class="advice__head">
+            <div class="advice__title">
+              <svg aria-hidden="true"><use href="#i-sparkles"/></svg>
+              <h3 class="h3" id="advice-title">Совет архитектора интерьера</h3>
+            </div>
+            <span class="tag" id="style-tag">Скандинавский / Japandi</span>
+          </div>
+          <p class="advice__text" id="designer-advice-text">Анализ цветового сочетания…</p>
+          <div class="advice__stats" id="advice-stats"></div>
+          <div class="advice__grid">
+            <div>
+              <strong>Фактуры и материалы</strong>
+              <span id="designer-materials">Светлый дуб, льняной текстиль, матовая керамика.</span>
+            </div>
+            <div>
+              <strong>Сценарий освещения</strong>
+              <span id="designer-lighting">Тёплый свет 2700–3000K подчеркнёт уют основы.</span>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <!-- ЭКСПОРТ -->
+    <section class="export section" aria-labelledby="export-title" style="margin-top:22px">
+      <div class="export__text">
+        <div class="eyebrow"><svg aria-hidden="true"><use href="#i-download"/></svg> Экспорт палитры</div>
+        <h2 class="h2" id="export-title" style="margin-top:4px">Скачать палитру</h2>
+        <p class="hint">Готовая карточка в PNG: макет интерьера, три цвета с кодами HEX, RAL и NCS, гармония и контраст. Можно сразу отправлять клиенту.</p>
+      </div>
+      <div class="export__actions">
+        <button class="btn btn--primary btn--lg" id="btn-download" type="button">
+          <svg aria-hidden="true"><use href="#i-download"/></svg> <span>Скачать палитру</span>
+        </button>
+        <button class="btn btn--lg btn--ghost" id="btn-copy-all" type="button">
+          <svg aria-hidden="true"><use href="#i-copy"/></svg> Скопировать все коды
+        </button>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <p>Студия палитры © 2026. Авторский инструмент дизайнера Дарьи Ивановой.</p>
+    <span class="footer__meta">HEX · RAL · NCS · OKLCH</span>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <svg aria-hidden="true"><use href="#i-check"/></svg>
+  <span id="toast-message">HEX-код скопирован</span>
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   1. БАЗОВЫЕ УТИЛИТЫ
+   ============================================================ */
+const $  = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+
+function normHex(value) {
+  const m = /^#?([0-9a-f]{6})$/i.exec(String(value || '').trim());
+  return m ? '#' + m[1].toUpperCase() : null;
+}
+
+function rgbToHex(r, g, b) {
+  const h = n => clamp(Math.round(n), 0, 255).toString(16).padStart(2, '0');
+  return ('#' + h(r) + h(g) + h(b)).toUpperCase();
+}
+
+function hexToRgb(hex) {
+  const n = normHex(hex);
+  if (!n) return { r: 0, g: 0, b: 0 };
+  return {
+    r: parseInt(n.slice(1, 3), 16),
+    g: parseInt(n.slice(3, 5), 16),
+    b: parseInt(n.slice(5, 7), 16)
+  };
+}
+
+let toastTimer = null;
+function toast(message) {
+  const el = $('#toast');
+  $('#toast-message').textContent = message;
+  el.classList.add('is-visible');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2600);
+}
+
+async function copyText(text) {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) { /* переходим к запасному способу */ }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0';
+    document.body.appendChild(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch (e) { return false; }
+}
+
+/* ============================================================
+   2. ЦВЕТОВАЯ НАУКА: sRGB ↔ OKLCH
+   ============================================================ */
+function srgbToLinear(v) {
+  return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+}
+function linearToSrgb(v) {
+  return v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055;
+}
+
+function hexToOklch(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const R = srgbToLinear(r / 255), G = srgbToLinear(g / 255), B = srgbToLinear(b / 255);
+
+  const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
+  const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
+  const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+
+  const L = 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s;
+  const A = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s;
+  const Bb = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s;
+
+  const C = Math.sqrt(A * A + Bb * Bb);
+  let H = Math.atan2(Bb, A) * 180 / Math.PI;
+  if (H < 0) H += 360;
+
+  return { L, C, H };
+}
+
+function oklchToLinearRgb(L, C, H) {
+  const rad = H * Math.PI / 180;
+  const a = C * Math.cos(rad);
+  const b = C * Math.sin(rad);
+
+  const l = Math.pow(L + 0.3963377774 * a + 0.2158037573 * b, 3);
+  const m = Math.pow(L - 0.1055613458 * a - 0.0638541728 * b, 3);
+  const s = Math.pow(L - 0.0894841775 * a - 1.2914855480 * b, 3);
+
+  return {
+    r: 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    g: -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    b: -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+  };
+}
+
+function isInSrgbGamut(L, C, H) {
+  const rgb = oklchToLinearRgb(L, C, H);
+  const eps = 1e-7;
+  return rgb.r >= -eps && rgb.r <= 1 + eps &&
+         rgb.g >= -eps && rgb.g <= 1 + eps &&
+         rgb.b >= -eps && rgb.b <= 1 + eps;
+}
+
+const maxChromaCache = new Map();
+function getMaxChroma(L, H) {
+  if (L <= 0.0005 || L >= 0.9995) return 0;
+  const key = L.toFixed(4) + '|' + H.toFixed(2);
+  if (maxChromaCache.has(key)) return maxChromaCache.get(key);
+
+  let lo = 0, hi = 0.5;
+  for (let i = 0; i < 26; i++) {
+    const mid = (lo + hi) / 2;
+    if (isInSrgbGamut(L, mid, H)) lo = mid; else hi = mid;
+  }
+  if (maxChromaCache.size > 6000) maxChromaCache.clear();
+  maxChromaCache.set(key, lo);
+  return lo;
+}
+
+function oklchToHex(L, C, H) {
+  L = clamp(L, 0, 1);
+  const maxC = getMaxChroma(L, H);
+  const c = clamp(C, 0, maxC);
+  const rgb = oklchToLinearRgb(L, c, H);
+  const to = v => Math.round(clamp(linearToSrgb(clamp(v, 0, 1)), 0, 1) * 255)
+    .toString(16).padStart(2, '0');
+  return ('#' + to(rgb.r) + to(rgb.g) + to(rgb.b)).toUpperCase();
+}
+
+/* Сдвиг цвета в OKLCH — предсказуемее, чем в HSL */
+function shift(hex, dL, chromaScale = 1, dH = 0) {
+  const o = hexToOklch(hex);
+  return oklchToHex(
+    clamp(o.L + dL, 0.015, 0.985),
+    Math.max(0, o.C * chromaScale),
+    (o.H + dH + 360) % 360
+  );
+}
+
+function hexToHsl(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const R = r / 255, G = g / 255, B = b / 255;
+  const max = Math.max(R, G, B), min = Math.min(R, G, B);
+  const l = (max + min) / 2;
+  let h = 0, s = 0;
+  if (max !== min) {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    if (max === R) h = (G - B) / d + (G < B ? 6 : 0);
+    else if (max === G) h = (B - R) / d + 2;
+    else h = (R - G) / d + 4;
+    h /= 6;
+  }
+  return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+}
+
+function relativeLuminance(hex) {
+  const { r, g, b } = hexToRgb(hex);
+  const f = v => {
+    v /= 255;
+    return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b);
+}
+
+function contrastRatio(a, b) {
+  const l1 = relativeLuminance(a), l2 = relativeLuminance(b);
+  const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/* ============================================================
+   3. ЧЕЛОВЕЧЕСКИЕ НАЗВАНИЯ, RAL И NCS
+   ============================================================ */
+const NAMED_COLORS = [
+  { name: 'Молочный',            hex: '#F7F3EA' },
+  { name: 'Тёплый беж',          hex: '#E2DAD0' },
+  { name: 'Песочный',            hex: '#D8C8B4' },
+  { name: 'Карамель',            hex: '#C9A882' },
+  { name: 'Горчица',             hex: '#D4A359' },
+  { name: 'Охра',                hex: '#B98247' },
+  { name: 'Терракота',           hex: '#C86D51' },
+  { name: 'Гранат',              hex: '#7E2A34' },
+  { name: 'Пудровая роза',       hex: '#E0BFB8' },
+  { name: 'Шалфей',              hex: '#97A88C' },
+  { name: 'Олива',               hex: '#6E7B55' },
+  { name: 'Изумруд',             hex: '#37624F' },
+  { name: 'Морская волна',       hex: '#5B8A94' },
+  { name: 'Индиго',              hex: '#3C5273' },
+  { name: 'Лаванда',             hex: '#B5AEC4' },
+  { name: 'Сливовый',            hex: '#5B3F52' },
+  { name: 'Тёмный орех',         hex: '#59422F' },
+  { name: 'Графит',              hex: '#3B3A38' },
+  { name: 'Уголь',               hex: '#242322' },
+  { name: 'Лён',                 hex: '#DCD3C4' }
+].map(item => {
+  const o = hexToOklch(item.hex);
+  return { ...item, L: o.L, a: o.C * Math.cos(o.H * Math.PI / 180), b: o.C * Math.sin(o.H * Math.PI / 180) };
+});
+
+const RAL_RAW = `
+1000 BEBD7F 1001 C2B078 1002 C6A664 1003 E5BE01 1004 CDA434 1005 A98307 1006 E4A010 1007 DC9D00
+1011 8A6642 1012 C7B446 1013 EAE6CA 1014 E1CC4F 1015 E6D690 1016 EDFF21 1017 F5D033 1018 F8F32B
+1019 9E9764 1020 999950 1021 F3DA0B 1023 FAD201 1024 AEA04B 1026 FFFF00 1027 9D9101 1028 F4A900
+1032 D6AE01 1033 F3A505 1034 EFA94A 1035 6A5D4D 1036 705335 1037 F39F18 2000 ED760E 2001 C93C20
+2002 CB2821 2003 FF7514 2004 F44611 2005 FF2301 2007 FFA420 2008 F75E25 2009 F54021 2010 D84B20
+2011 EC7C26 2012 E55137 2013 C35831 3000 AF2B1E 3001 A52019 3002 A2231D 3003 9B111E 3004 75151E
+3005 5E2129 3007 412227 3009 642424 3011 781F19 3012 C1876B 3013 A12312 3014 D36E70 3015 EA899A
+3016 B32821 3017 E63244 3018 D53032 3020 CC0605 3022 D95030 3024 F80000 3027 C51D34 3028 CB3234
+3031 B32428 4001 6D3F5B 4002 922B3E 4003 DE4C8A 4004 641C34 4005 6C4675 4006 A03472 4007 4A192C
+4008 924E7D 4009 A18594 4010 CF3476 4011 8673A1 4012 6C6874 5000 354D73 5001 1F3438 5002 20214F
+5003 1D1E33 5004 18171C 5005 1E2460 5007 3E5F8A 5008 26252D 5009 025669 5010 0E294B 5011 231A24
+5012 3B83BD 5013 1E213D 5014 606E8C 5015 2271B3 5017 063971 5018 3F888F 5019 1B5583 5020 1D334A
+5021 256D7B 5022 252850 5023 49678D 5024 5D9B9B 5025 2A6478 5026 102C54 6000 316650 6001 287233
+6002 2D572C 6003 424632 6004 1F3A3D 6005 2F4538 6006 3E3B32 6007 343B29 6008 39352A 6009 31372B
+6010 35682D 6011 587246 6012 343E40 6013 6C7156 6014 47402E 6015 3B3C36 6016 1E5945 6017 4C9141
+6018 57A639 6019 BDECB6 6020 2E3A23 6021 89AC76 6022 25221B 6024 308446 6025 3D642D 6026 015D52
+6027 84C3BE 6028 2C5545 6029 20603D 6032 317F43 6033 497E76 6034 7FB5B5 6035 1C542D 6036 193737
+6037 008F39 6038 00BB2D 7000 78858B 7001 8A9597 7002 7E7B52 7003 6C7059 7004 969992 7005 646B63
+7006 6D6552 7008 6A5F31 7009 4D5645 7010 4C514A 7011 434B4D 7012 4E5754 7013 464531 7015 434750
+7016 293133 7021 23282B 7022 332F2C 7023 686C5E 7024 474A51 7026 2F353B 7030 8B8C7A 7031 474B4E
+7032 B8B799 7033 7D8471 7034 8F8B66 7035 D7D7D7 7036 7F7679 7037 7D7F7D 7038 B5B8B1 7039 6C6960
+7040 9DA1AA 7042 8D948D 7043 4E5452 7044 CAC4B0 7045 909090 7046 82898F 7047 D0D0D0 7048 898176
+8000 826C34 8001 955F20 8002 6C3B2A 8003 734222 8004 8E402A 8007 59351F 8008 6F4F28 8011 5B3A29
+8012 592321 8014 382C1E 8015 633A34 8016 4C2F27 8017 45322E 8019 403A3A 8022 212121 8023 A65E2E
+8024 79553D 8025 755C48 8028 4E3B31 8029 763C28 9001 FDF4E3 9002 E7EBDA 9003 F4F4F4 9004 282828
+9005 0A0A0A 9006 A5A5A5 9007 8F8F8F 9010 FFFFFF 9011 1C1C1C 9016 F6F6F6 9017 1E1E1E 9018 D0D4CE
+`;
+const RAL_TOKENS = RAL_RAW.trim().split(/\s+/);
+const RAL_LAB = [];
+for (let i = 0; i < RAL_TOKENS.length - 1; i += 2) {
+  const o = hexToOklch('#' + RAL_TOKENS[i + 1]);
+  RAL_LAB.push({
+    num: RAL_TOKENS[i],
+    L: o.L,
+    a: o.C * Math.cos(o.H * Math.PI / 180),
+    b: o.C * Math.sin(o.H * Math.PI / 180)
+  });
+}
+
+function nearestRAL(hex) {
+  const o = hexToOklch(hex);
+  const a = o.C * Math.cos(o.H * Math.PI / 180);
+  const b = o.C * Math.sin(o.H * Math.PI / 180);
+  let best = RAL_LAB[0], bestD = Infinity;
+  for (const item of RAL_LAB) {
+    const d = (item.L - o.L) ** 2 * 1.0 + (item.a - a) ** 2 * 1.1 + (item.b - b) ** 2 * 1.1;
+    if (d < bestD) { bestD = d; best = item; }
+  }
+  return best.num;
+}
+
+/* Приблизительный код NCS по координатам OKLCH */
+function ncsHueAngle(H) {
+  const anchors = [
+    { o: 29,  n: 0 },     // R
+    { o: 100, n: 90 },    // Y
+    { o: 148, n: 180 },   // G
+    { o: 264, n: 270 },   // B
+    { o: 330, n: 330 },
+    { o: 389, n: 360 }
+  ];
+  let h = H;
+  if (h < 29) h += 360;
+  for (let i = 0; i < anchors.length - 1; i++) {
+    const p = anchors[i], q = anchors[i + 1];
+    if (h >= p.o && h <= q.o) {
+      const t = (h - p.o) / (q.o - p.o);
+      return p.n + t * (q.n - p.n);
+    }
+  }
+  return 0;
+}
+
+function ncsApprox(hex) {
+  const o = hexToOklch(hex);
+  if (o.C < 0.008) {
+    const black = Math.round(clamp((1 - o.L) * 100, 0, 90) / 5) * 5;
+    return 'S ' + String(black).padStart(2, '0') + '00-N';
+  }
+  const angle = ((ncsHueAngle(o.H) % 360) + 360) % 360;
+  const base = [
+    { a: 0,   c: 'R' },
+    { a: 90,  c: 'Y' },
+    { a: 180, c: 'G' },
+    { a: 270, c: 'B' },
+    { a: 360, c: 'R' }
+  ];
+  let hueCode = 'Y';
+  for (let i = 0; i < base.length - 1; i++) {
+    const p = base[i], q = base[i + 1];
+    if (angle >= p.a && angle < q.a) {
+      const step = Math.round(((angle - p.a) / 90) * 10) * 10;
+      if (step === 0) hueCode = p.c;
+      else if (step === 100) hueCode = q.c;
+      else {
+        // ближе к какому полюсу — тот и первым
+        hueCode = step >= 50 ? q.c + (100 - step) + p.c : p.c + step + q.c;
+      }
+      break;
+    }
+  }
+  const blackness = Math.round(clamp((1 - o.L) * 100, 0, 90) / 5) * 5;
+  let chroma = Math.round(clamp(o.C * 520, 0, 90) / 5) * 5;
+  if (blackness + chroma > 90) chroma = Math.max(0, 90 - blackness);
+  return 'S ' + String(blackness).padStart(2, '0') + String(chroma).padStart(2, '0') + '-' + hueCode;
+}
+
+function describeColor(hex) {
+  const { h, s, l } = hexToHsl(hex);
+  if (s < 8) {
+    if (l < 22) return 'Угольный серый';
+    if (l < 42) return 'Тёмный серый';
+    if (l < 68) return 'Серый';
+    if (l < 86) return 'Светлый серый';
+    return 'Молочный белый';
+  }
+
+  const cap = str => str.charAt(0).toUpperCase() + str.slice(1);
+
+  if (s < 20) {
+    let muted;
+    if (h < 15 || h >= 345) muted = 'красноватый';
+    else if (h < 40) muted = 'терракотовый';
+    else if (h < 70) muted = 'бежевый';
+    else if (h < 110) muted = 'оливковый';
+    else if (h < 160) muted = 'зелёный';
+    else if (h < 195) muted = 'бирюзовый';
+    else if (h < 250) muted = 'синий';
+    else if (h < 300) muted = 'лиловый';
+    else muted = 'розовый';
+    return cap('серо-' + muted);
+  }
+
+  let tone;
+  if (h < 15 || h >= 345) tone = 'красный';
+  else if (h < 40) tone = 'терракотовый';
+  else if (h < 62) tone = 'оранжевый';
+  else if (h < 78) tone = 'жёлтый';
+  else if (h < 95) tone = 'золотистый';
+  else if (h < 150) tone = 'зелёный';
+  else if (h < 185) tone = 'бирюзовый';
+  else if (h < 215) tone = 'голубой';
+  else if (h < 255) tone = 'синий';
+  else if (h < 290) tone = 'фиолетовый';
+  else if (h < 325) tone = 'пурпурный';
+  else tone = 'розовый';
+
+  if (l < 26) return 'Глубокий ' + tone;
+  if (l < 40) return 'Тёмный ' + tone;
+  if (l > 84) return 'Светлый ' + tone;
+  return cap(tone);
+}
+
+function colorName(hex) {
+  const o = hexToOklch(hex);
+  const a = o.C * Math.cos(o.H * Math.PI / 180);
+  const b = o.C * Math.sin(o.H * Math.PI / 180);
+  let best = null, bestD = Infinity;
+  for (const item of NAMED_COLORS) {
+    const d = (item.L - o.L) ** 2 + (item.a - a) ** 2 + (item.b - b) ** 2;
+    if (d < bestD) { bestD = d; best = item; }
+  }
+  if (best && bestD < 0.0022) return best.name;
+  return describeColor(hex);
+}
+
+/* ============================================================
+   4. АЛГОРИТМ 60–30–10
+   ============================================================ */
+const HARMONY_LABEL = {
+  monochrome: 'Монохром',
+  complementary: 'Комплемент',
+  triad: 'Триада',
+  tetrad: 'Тетрада'
+};
+
+function fallbackHue(base) {
+  return base.C < 0.004 ? 68 : base.H;
+}
+
+/* Акцент должен «читаться» на стене: подбираем светлоту по фактическому контрасту */
+function pickAccentLightness(wallHex, hue, chroma, furnL = 0.45) {
+  const targets = [0.26, 0.32, 0.38, 0.44, 0.50, 0.58, 0.66, 0.74, 0.82];
+  let bestL = 0.44, bestScore = -Infinity;
+  for (const L of targets) {
+    const hex = oklchToHex(L, chroma, hue);
+    const cr = contrastRatio(wallHex, hex);
+    const gap = Math.abs(L - furnL);
+    // приоритет — контраст со стеной, затем отрыв от мебели, затем «сочная» середина
+    const score = Math.min(cr, 3.4)
+      - Math.abs(L - 0.45) * 0.55
+      - Math.max(0, 0.15 - gap) * 9;
+    if (score > bestScore) { bestScore = score; bestL = L; }
+  }
+  return bestL;
+}
+
+/* ОТ СТЕН: акцент и мебель строятся от цвета 60% */
+function deriveFromWalls(base, harmony, wallHex) {
+  const H = fallbackHue(base);
+  const walls = wallHex || oklchToHex(base.L, base.C, H);
+  const map = {
+    monochrome:    { fh: 7,   ah: -12, cf: 1.20, ca: 1.95 },
+    complementary: { fh: 18,  ah: 180, cf: 1.20, ca: 2.30 },
+    triad:         { fh: 120, ah: 240, cf: 1.10, ca: 2.30 },
+    tetrad:        { fh: 60,  ah: 180, cf: 1.10, ca: 2.20 }
+  };
+  const m = map[harmony] || map.monochrome;
+
+  const L30 = base.L >= 0.60
+    ? clamp(base.L - 0.26, 0.40, 0.68)
+    : clamp(base.L + 0.22, 0.40, 0.74);
+  const C30 = clamp(Math.max(base.C * m.cf, 0.042), 0.035, 0.115);
+
+  const C10 = clamp(Math.max(base.C * m.ca, 0.085), 0.070, 0.190);
+  const L10 = pickAccentLightness(walls, H + m.ah, C10, L30);
+
+  return {
+    '30': oklchToHex(L30, C30, H + m.fh),
+    '10': oklchToHex(L10, C10, H + m.ah)
+  };
+}
+
+/* ОТ АКЦЕНТА: спокойные стены и мебель вокруг выбранного 10% */
+function deriveFromAccent(base, harmony) {
+  const H = fallbackHue(base);
+  const map = {
+    monochrome:    { wh: 0,   fh: 12,  cw: 0.016, cf: 0.050 },
+    complementary: { wh: 180, fh: 166, cw: 0.013, cf: 0.044 },
+    triad:         { wh: 120, fh: 240, cw: 0.012, cf: 0.040 },
+    tetrad:        { wh: 90,  fh: 180, cw: 0.012, cf: 0.040 }
+  };
+  const m = map[harmony] || map.monochrome;
+
+  const L60 = clamp(0.925 + (0.55 - base.L) * 0.05, 0.885, 0.955);
+  const C60 = clamp(m.cw * (base.C < 0.02 ? 0.9 : 1.25), 0.007, 0.026);
+
+  const L30 = clamp(0.60 - (base.L - 0.5) * 0.16, 0.47, 0.66);
+  const C30 = clamp(Math.max(base.C * 0.55, m.cf), 0.030, 0.095);
+
+  return {
+    '60': oklchToHex(L60, C60, H + m.wh),
+    '30': oklchToHex(L30, C30, H + m.fh)
+  };
+}
+
+/* ============================================================
+   5. СОСТОЯНИЕ
+   ============================================================ */
+const state = {
+  anchorMode: '60',
+  harmony: 'complementary',
+  anchorHex: '#E2DAD0',
+  oklch: { L: 0.88, C: 0.018, H: 72 },
+  colors: { '60': '#E2DAD0', '30': '#8B9A82', '10': '#C86D51' },
+  presetId: null,
+  advice: null
+};
+
+function paletteFor(harmony) {
+  const base = hexToOklch(state.anchorHex) || { L: 0.9, C: 0.02, H: 68 };
+  if (state.anchorMode === '60') {
+    const d = deriveFromWalls(base, harmony, state.anchorHex);
+    return { '60': state.anchorHex, '30': d['30'], '10': d['10'] };
+  }
+  const d = deriveFromAccent(base, harmony);
+  return { '60': d['60'], '30': d['30'], '10': state.anchorHex };
+}
+
+/* ============================================================
+   6. ЭЛЕМЕНТЫ
+   ============================================================ */
+const el = {
+  swatch:        $('#anchor-swatch'),
+  colorPicker:   $('#base-color-picker'),
+  hexInput:      $('#base-hex-input'),
+  hexBadge:      $('#base-hex-display'),
+  oklchHex:      $('#oklch-hex'),
+  pickerLabel:   $('#picker-label'),
+  l:             $('#oklch-l'),
+  c:             $('#oklch-c'),
+  h:             $('#oklch-h'),
+  lValue:        $('#oklch-l-value'),
+  cValue:        $('#oklch-c-value'),
+  hValue:        $('#oklch-h-value'),
+  cMax:          $('#oklch-c-max'),
+  mode60:        $('#mode-60'),
+  mode10:        $('#mode-10'),
+  modeDesc:      $('#mode-description')
+};
+
+/* ============================================================
+   7. ОТРИСОВКА ИНТЕРЬЕРА
+   ============================================================ */
+const ROOM_STOPS = {
+  's-ceil-1':      c => shift(c['60'],  0.075),
+  's-ceil-2':      c => shift(c['60'], -0.005),
+  's-wall-1':      c => shift(c['60'],  0.030),
+  's-wall-2':      c => shift(c['60'], -0.060),
+  's-floor-1':     c => shift(c['60'], -0.170, 1.90, -14),
+  's-floor-2':     c => shift(c['60'], -0.300, 1.70, -10),
+  's-base-1':      c => shift(c['60'],  0.060),
+  's-base-2':      c => shift(c['60'], -0.030),
+  's-back-1':      c => shift(c['30'],  0.060),
+  's-back-2':      c => shift(c['30'], -0.070),
+  's-cushion-1':   c => shift(c['30'],  0.110),
+  's-cushion-2':   c => shift(c['30'],  0.000),
+  's-seat-1':      c => shift(c['30'],  0.090),
+  's-seat-2':      c => shift(c['30'], -0.045),
+  's-arm-1':       c => shift(c['30'],  0.020),
+  's-arm-2':       c => shift(c['30'], -0.115),
+  's-rug-1':       c => shift(c['30'],  0.250, 0.82),
+  's-rug-2':       c => shift(c['30'],  0.145, 0.82),
+  's-cur-1':       c => shift(c['30'],  0.020, 0.90),
+  's-cur-2':       c => shift(c['30'], -0.055, 0.86),
+  's-cur-3':       c => shift(c['30'], -0.130, 0.82),
+  's-pil-1':       c => shift(c['10'],  0.075),
+  's-pil-2':       c => shift(c['10'], -0.070),
+  's-acc-1':       c => shift(c['10'],  0.060),
+  's-acc-2':       c => shift(c['10'], -0.080),
+  's-throw-1':     c => shift(c['10'],  0.165, 0.72),
+  's-throw-2':     c => shift(c['10'],  0.060, 0.72)
+};
+
+function paintRoom(colors) {
+  for (const id in ROOM_STOPS) {
+    const stop = document.getElementById(id);
+    if (stop) stop.setAttribute('stop-color', ROOM_STOPS[id](colors));
+  }
+}
+
+/* ============================================================
+   8. ОБНОВЛЕНИЕ ИНТЕРФЕЙСА
+   ============================================================ */
+const HUE_TRACK = (() => {
+  const stops = [];
+  for (let h = 0; h <= 360; h += 30) {
+    stops.push(oklchToHex(0.68, 0.16, h % 360) + ' ' + (h / 3.6).toFixed(2) + '%');
+  }
+  return 'linear-gradient(90deg,' + stops.join(',') + ')';
+})();
+
+function updateAnchorUI() {
+  const hex = state.anchorHex;
+  el.swatch.style.background = hex;
+  el.hexBadge.textContent = hex;
+  el.oklchHex.textContent = hex;
+  if (document.activeElement !== el.hexInput) el.hexInput.value = hex;
+  el.hexInput.classList.remove('is-invalid');
+  if (el.colorPicker.value.toLowerCase() !== hex.toLowerCase()) el.colorPicker.value = hex.toLowerCase();
+  updateSliderVisuals();
+}
+
+function syncSliders() {
+  const { L, C, H } = state.oklch;
+  el.l.value = String(L);
+  el.c.value = String(clamp(C, 0, 0.4));
+  el.h.value = String(Math.round(H));
+}
+
+function updateSliderVisuals() {
+  const { L, C, H } = state.oklch;
+  const maxC = Math.max(getMaxChroma(L, H), 0.0005);
+  const effC = Math.min(C, maxC);
+
+  el.l.style.setProperty('--track',
+    'linear-gradient(90deg,' + oklchToHex(0.10, effC, H) + ',' + oklchToHex(0.52, effC, H) + ' 50%,' +
+    oklchToHex(0.96, effC, H) + ')');
+  el.l.style.setProperty('--thumb', oklchToHex(L, effC, H));
+
+  el.c.style.setProperty('--track',
+    'linear-gradient(90deg,' + oklchToHex(L, 0, H) + ',' + oklchToHex(L, Math.min(maxC, 0.4), H) + ')');
+  el.c.style.setProperty('--thumb', oklchToHex(L, effC, H));
+
+  el.h.style.setProperty('--track', HUE_TRACK);
+  el.h.style.setProperty('--thumb', oklchToHex(L, Math.max(effC, 0.07), H));
+
+  el.lValue.textContent = L.toFixed(3);
+  el.cValue.textContent = effC.toFixed(3);
+  el.hValue.textContent = Math.round(H) + '°';
+  el.cMax.textContent = 'макс. ' + maxC.toFixed(3);
+}
+
+function updateModeUI() {
+  const isWalls = state.anchorMode === '60';
+  el.mode60.classList.toggle('is-active', isWalls);
+  el.mode10.classList.toggle('is-active', !isWalls);
+  el.mode60.setAttribute('aria-pressed', String(isWalls));
+  el.mode10.setAttribute('aria-pressed', String(!isWalls));
+
+  el.pickerLabel.textContent = isWalls ? 'Цвет стен · 60%' : 'Акцентный цвет · 10%';
+  el.modeDesc.textContent = isWalls
+    ? 'Вы задаёте цвет стен — основу 60%. Алгоритм подбирает мебель (30%) и акцент (10%) по правилам цветового круга.'
+    : 'Вы выбираете любимый акцент — например, гранатовый. Алгоритм строит спокойные стены (60%) и мебель (30%), которые его поддерживают.';
+}
+
+function updateHarmonyUI() {
+  $$('.harm').forEach(btn => {
+    const id = btn.id.replace('harm-', '');
+    const on = id === state.harmony;
+    btn.classList.toggle('is-active', on);
+    btn.setAttribute('aria-pressed', String(on));
+  });
+}
+
+function updateHarmonyPreviews() {
+  for (const key in HARMONY_LABEL) {
+    const box = document.querySelector('[data-bars="' + key + '"]');
+    if (!box) continue;
+    const p = paletteFor(key);
+    box.innerHTML =
+      '<i style="width:60%;background:' + p['60'] + '"></i>' +
+      '<i style="width:30%;background:' + p['30'] + '"></i>' +
+      '<i style="width:10%;background:' + p['10'] + '"></i>';
+  }
+}
+
+function updateDots() {
+  $$('[data-role]').forEach(node => {
+    if (node.classList.contains('dot')) {
+      node.style.background = state.colors[node.dataset.role];
+    } else if (node.tagName === 'I') {
+      node.style.background = state.colors[node.dataset.role];
+    }
+  });
+}
+
+function updateCards() {
+  ['60', '30', '10'].forEach(role => {
+    const hex = state.colors[role];
+    const swatch = document.getElementById('card-swatch-' + role);
+    swatch.style.background = hex;
+    document.getElementById('card-hex-' + role).textContent = hex;
+    document.getElementById('card-name-' + role).textContent = colorName(hex);
+    document.getElementById('card-ral-' + role).textContent = nearestRAL(hex);
+    document.getElementById('card-ncs-' + role).textContent = ncsApprox(hex);
+    const card = document.querySelector('.pcard[data-card="' + role + '"]');
+    card.classList.toggle('is-anchor', state.anchorMode === role);
+  });
+}
+
+function buildAdvice(c) {
+  const w = hexToOklch(c['60']);
+  const a = hexToOklch(c['10']);
+  const cr = contrastRatio(c['60'], c['10']);
+  const wallLight = Math.round(w.L * 100);
+  const accentHue = a.C < 0.012 ? 0 : a.H;
+
+  let style, advice, materials, lighting;
+
+  if (w.L >= 0.82 && w.C <= 0.05) {
+    style = 'Скандинавский / Japandi';
+    advice = 'Светлая база работает как воздух: комната кажется просторнее, а тени — мягче. Акцент держите строго в пропорции 10% — подушки, керамика, корешок книги.';
+    materials = 'Светлый дуб, лён и рогожка, матовая керамика, штукатурка.';
+    lighting = 'Тёплый рассеянный свет 2700–3000K, торшер с льняным абажуром.';
+  } else if (w.L < 0.42) {
+    style = 'Современная классика / Драма';
+    advice = 'Камерный интерьер с обволакивающими стенами. Глубокий тон требует слоистого света: без него цвет «съедает» объём комнаты.';
+    materials = 'Бархат, тёмный орех, латунь, мрамор с прожилками.';
+    lighting = 'Многоуровневые бра и торшеры 2500–2700K, подсветка ниш.';
+  } else if (accentHue >= 5 && accentHue <= 45) {
+    style = 'Mid-Century / Терракота';
+    advice = 'Тёплый акцент придаёт интерьеру винтажный уют 60-х. Поддержите его фактурой дерева и латунными деталями — получится собранный, «обжитой» образ.';
+    materials = 'Тонированный шпон, кожа, плетёный ротанг, керамика ручной работы.';
+    lighting = 'Светильники из матового стекла, тёплый свет 2700K.';
+  } else if (accentHue >= 190 && accentHue <= 285) {
+    style = 'Средиземноморский / Контемпорари';
+    advice = 'Холодный акцент в тёплой базе даёт благородный контраст. Держите стены спокойными, а насыщенность — только в 10% декора.';
+    materials = 'Известняк, лёгкий лён, керамика цвета морской соли, медь.';
+    lighting = 'Нейтральный свет 3000–3500K, акцентная подсветка полок.';
+  } else {
+    style = 'Современный минимализм';
+    advice = 'Уравновешенная пара «база + акцент» с мягким переходом через мебель. Чем спокойнее стены, тем смелее можно брать акцент.';
+    materials = 'Матовое дерево, шерсть, камень, качественный текстиль.';
+    lighting = 'Скрытая LED-подсветка и мягкий верхний свет 3000K.';
+  }
+
+  if (cr >= 7) {
+    advice += ' Контраст базы и акцента высокий — акцент читается как графичный знак.';
+  } else if (cr < 2.6) {
+    advice += ' Акцент близок к базе по светлоте: добавьте фактуру или металл, чтобы он не растворился.';
+  } else {
+    advice += ' Контраст пары 60↔10 комфортный — акцент заметен, но не спорит с основой.';
+  }
+
+  return {
+    style, advice, materials, lighting,
+    stats: [
+      { label: 'светлота стен', value: wallLight + '%' },
+      { label: 'контраст 60↔10', value: cr.toFixed(1) + ':1' },
+      { label: 'цветность акцента', value: a.C.toFixed(3) }
+    ]
+  };
+}
+
+function updateAdvice() {
+  const data = buildAdvice(state.colors);
+  state.advice = data;
+  $('#style-tag').textContent = data.style;
+  $('#designer-advice-text').textContent = data.advice;
+  $('#designer-materials').textContent = data.materials;
+  $('#designer-lighting').textContent = data.lighting;
+  $('#advice-stats').innerHTML = data.stats
+    .map(s => '<span class="stat">' + s.label + ' <b>' + s.value + '</b></span>')
+    .join('');
+}
+
+function renderPalette() {
+  paintRoom(state.colors);
+  updateCards();
+  updateAdvice();
+  updateHarmonyPreviews();
+  updateDots();
+  updatePresetStates();
+}
+
+function renderAll() {
+  updateModeUI();
+  updateHarmonyUI();
+  updateAnchorUI();
+  renderPalette();
+}
+
+/* ============================================================
+   9. ИЗМЕНЕНИЕ ЦВЕТА
+   ============================================================ */
+function setAnchor(hex, opts = {}) {
+  const n = normHex(hex);
+  if (!n) return false;
+
+  state.anchorHex = n;
+  if (!opts.keepOklch) {
+    const o = hexToOklch(n);
+    state.oklch = { L: o.L, C: o.C, H: o.H };
+    syncSliders();
+  }
+  if (!opts.keepPreset) state.presetId = null;
+
+  updateAnchorUI();
+  if (!opts.skipRecalc) recalc();
+  return true;
+}
+
+function recalc() {
+  state.presetId = null;
+  state.colors = paletteFor(state.harmony);
+  renderPalette();
+  updatePresetStates();
+}
+
+/* ============================================================
+   10. ПРИРОДНЫЕ РЕФЕРЕНСЫ
+   ============================================================ */
+const NATURE_PRESETS = [
+  { id: 'forest',  title: 'Лес и хвоя',     note: 'Утренний туман между стволами: светлая дымка, хвоя и тёплая кора.', colors: { '60': '#DDE5D6', '30': '#44573F', '10': '#A9713F' } },
+  { id: 'sunset',  title: 'Закат и терракота', note: 'Последний свет на глиняной стене: персиковая дымка и глубокий графит.', colors: { '60': '#F6E7D8', '30': '#D3795A', '10': '#3B2A31' } },
+  { id: 'ocean',   title: 'Лазурный берег',  note: 'Морская вода и сухой песок: прохладная база, глубокий синий, тёплый акцент.', colors: { '60': '#E4ECF0', '30': '#47778F', '10': '#D9A45C' } },
+  { id: 'dunes',   title: 'Песок и камень',  note: 'Дюны на закате: пыльный беж, тёплый серый камень и цвет моря вдалеке.', colors: { '60': '#E8DFCF', '30': '#A79880', '10': '#2E5A66' } },
+  { id: 'wood',    title: 'Спилы дерева',    note: 'Годовые кольца и кора: медовое дерево, глубокий орех и почти чёрный торец.', colors: { '60': '#EADFCB', '30': '#7A4B2A', '10': '#2A211C' } },
+  { id: 'moss',    title: 'Мох и гранит',    note: 'Влажный камень в лесу: серебристо-зелёная база и земляной акцент.', colors: { '60': '#D8DDD0', '30': '#5C6A55', '10': '#8C6244' } }
+];
+
+const PRESET_ART = {
+  forest: `
+  <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="a-forest-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#EDF3E6"/><stop offset="1" stop-color="#AFC3A6"/>
+      </linearGradient>
+      <linearGradient id="a-forest-fog" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F6F9F1" stop-opacity="0"/><stop offset="1" stop-color="#F6F9F1" stop-opacity=".85"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="140" fill="url(#a-forest-sky)"/>
+    <circle cx="152" cy="30" r="22" fill="#FFF7DE" opacity=".55"/>
+    <g fill="#7C9376" opacity=".45">
+      <path d="M0 118 18 54l18 64Z"/><path d="M26 120 48 44l22 76Z"/><path d="M132 122 154 50l22 72Z"/><path d="M166 124 184 62l16 62Z"/>
+    </g>
+    <g fill="#3E543B">
+      <rect x="20" y="26" width="7" height="94" opacity=".85"/>
+      <rect x="52" y="14" width="9" height="106"/>
+      <rect x="96" y="30" width="6" height="90" opacity=".8"/>
+      <rect x="124" y="10" width="10" height="110"/>
+      <rect x="164" y="22" width="7" height="98" opacity=".85"/>
+    </g>
+    <g fill="#2F4230" opacity=".55">
+      <path d="M52 14c-10 4-16 10-18 18 8 2 14-2 18-18Z"/><path d="M134 10c10 4 16 10 18 18-8 2-14-2-18-18Z"/>
+    </g>
+    <rect y="86" width="200" height="54" fill="url(#a-forest-fog)"/>
+    <path d="M0 126q50-12 100 0t100 0v14H0Z" fill="#5A6E4E"/>
+  </svg>`,
+
+  sunset: `
+  <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="a-sun-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FBE3C4"/><stop offset=".55" stop-color="#EFA97F"/><stop offset="1" stop-color="#C1664F"/>
+      </linearGradient>
+      <linearGradient id="a-sun-sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#6B4046"/><stop offset="1" stop-color="#33222C"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="140" fill="url(#a-sun-sky)"/>
+    <circle cx="104" cy="86" r="26" fill="#FFE7B4"/>
+    <circle cx="104" cy="86" r="44" fill="#FFD79A" opacity=".35"/>
+    <g fill="#8E4A44" opacity=".35">
+      <rect x="0" y="46" width="200" height="5"/><rect x="0" y="62" width="200" height="3"/>
+    </g>
+    <rect y="96" width="200" height="44" fill="url(#a-sun-sea)"/>
+    <g stroke="#F3B98D" stroke-opacity=".55" stroke-width="1.6">
+      <path d="M86 104h36M74 112h60M92 120h24M66 128h76"/>
+    </g>
+  </svg>`,
+
+  ocean: `
+  <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="a-ocean-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#E9F1F4"/><stop offset="1" stop-color="#C3D7DF"/>
+      </linearGradient>
+      <linearGradient id="a-ocean-sea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#5C93A6"/><stop offset="1" stop-color="#2E5D6D"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="140" fill="url(#a-ocean-sky)"/>
+    <circle cx="150" cy="30" r="18" fill="#FFF8E7" opacity=".8"/>
+    <rect y="62" width="200" height="78" fill="url(#a-ocean-sea)"/>
+    <g stroke="#FFFFFF" stroke-opacity=".32" stroke-width="1.5" fill="none">
+      <path d="M0 74q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0"/>
+      <path d="M0 88q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0"/>
+      <path d="M0 104q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0" stroke-opacity=".22"/>
+      <path d="M0 122q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0" stroke-opacity=".16"/>
+    </g>
+    <path d="M0 62h200v6H0Z" fill="#F4EAD6" opacity=".5"/>
+    <ellipse cx="46" cy="60" rx="30" ry="5" fill="#E8DCC4" opacity=".6"/>
+  </svg>`,
+
+  dunes: `
+  <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="a-dunes-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#F3EBDD"/><stop offset="1" stop-color="#E0CFB8"/>
+      </linearGradient>
+      <linearGradient id="a-dunes-1" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#DCC9AE"/><stop offset="1" stop-color="#C4AE8E"/>
+      </linearGradient>
+      <linearGradient id="a-dunes-2" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#C7B094"/><stop offset="1" stop-color="#A8907A"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="140" fill="url(#a-dunes-sky)"/>
+    <circle cx="54" cy="34" r="16" fill="#FFF9E9" opacity=".75"/>
+    <path d="M0 84q46-30 92-4 48 26 108-6v66H0Z" fill="url(#a-dunes-1)"/>
+    <path d="M0 106q54-26 106 2 44 22 94-6v38H0Z" fill="url(#a-dunes-2)"/>
+    <path d="M0 84q46-30 92-4" fill="none" stroke="#F7EDDC" stroke-opacity=".65" stroke-width="2"/>
+    <path d="M0 106q54-26 106 2" fill="none" stroke="#E9DAC4" stroke-opacity=".5" stroke-width="2"/>
+    <g fill="#8D7962" opacity=".55">
+      <ellipse cx="38" cy="118" rx="9" ry="4"/><ellipse cx="150" cy="126" rx="12" ry="5"/><ellipse cx="112" cy="96" rx="6" ry="3"/>
+    </g>
+  </svg>`,
+
+  wood: `
+  <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="a-wood-bg" cx=".42" cy=".48" r=".75">
+        <stop offset="0" stop-color="#F0E0C3"/><stop offset="1" stop-color="#C59A62"/>
+      </radialGradient>
+    </defs>
+    <rect width="200" height="140" fill="#B98A54"/>
+    <rect width="200" height="140" fill="url(#a-wood-bg)"/>
+    <g fill="none" stroke="#8A5C31" stroke-opacity=".5">
+      <circle cx="86" cy="70" r="8"/><circle cx="86" cy="70" r="15"/><circle cx="86" cy="70" r="23"/>
+      <circle cx="86" cy="70" r="33"/><circle cx="86" cy="70" r="45"/><circle cx="86" cy="70" r="59"/>
+      <circle cx="86" cy="70" r="75"/><circle cx="86" cy="70" r="95"/>
+    </g>
+    <path d="M86 72q54 6 96-18" fill="none" stroke="#6E4522" stroke-opacity=".55" stroke-width="2.5"/>
+    <path d="M0 0h22v140H0Z" fill="#6B4A2B" opacity=".55"/>
+    <path d="M0 0h8v140H0Z" fill="#533719" opacity=".5"/>
+  </svg>`,
+
+  moss: `
+  <svg viewBox="0 0 200 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="a-moss-bg" x1="0" y1="0" x2=".3" y2="1">
+        <stop offset="0" stop-color="#DCE1D4"/><stop offset="1" stop-color="#9DA795"/>
+      </linearGradient>
+    </defs>
+    <rect width="200" height="140" fill="url(#a-moss-bg)"/>
+    <path d="M-10 96q40-58 92-40 56 18 128-18v104H-10Z" fill="#8D9987"/>
+    <path d="M-10 112q48-36 96-16 50 20 120-14v60H-10Z" fill="#6F7D6A"/>
+    <g fill="#4F6B49" opacity=".8">
+      <ellipse cx="34" cy="86" rx="26" ry="13" transform="rotate(-12 34 86)"/>
+      <ellipse cx="70" cy="98" rx="22" ry="11" transform="rotate(8 70 98)"/>
+      <ellipse cx="120" cy="84" rx="30" ry="14" transform="rotate(-6 120 84)"/>
+      <ellipse cx="164" cy="104" rx="24" ry="12" transform="rotate(14 164 104)"/>
+    </g>
+    <g fill="#5D7154" opacity=".55">
+      <circle cx="48" cy="66" r="4"/><circle cx="98" cy="72" r="5"/><circle cx="146" cy="62" r="4"/><circle cx="176" cy="74" r="3"/>
+    </g>
+    <path d="M0 0h200v140H0Z" fill="#FFFFFF" opacity=".05"/>
+  </svg>`
+};
+
+const presetArt = id => PRESET_ART[id] || '';
+
+function renderPresetCards() {
+  const box = $('#nature-presets-container');
+  box.innerHTML = NATURE_PRESETS.map(p => `
+    <button class="preset" type="button" data-preset="${p.id}" aria-label="Палитра «${p.title}»">
+      <span class="preset__art">
+        ${presetArt(p.id)}
+        <span class="preset__check"><svg aria-hidden="true"><use href="#i-check"/></svg></span>
+      </span>
+      <span class="preset__body">
+        <span class="preset__title">${p.title}</span>
+        <span class="preset__bar">
+          <i style="width:60%;background:${p.colors['60']}"></i>
+          <i style="width:30%;background:${p.colors['30']}"></i>
+          <i style="width:10%;background:${p.colors['10']}"></i>
+        </span>
+      </span>
+    </button>
+  `).join('');
+
+  $$('.preset').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = NATURE_PRESETS.find(p => p.id === btn.dataset.preset);
+      if (preset) applyPreset(preset);
+    });
+  });
+}
+
+function updatePresetStates() {
+  $$('.preset').forEach(btn => {
+    btn.classList.toggle('is-active', btn.dataset.preset === state.presetId);
+  });
+}
+
+function applyPreset(preset) {
+  const colors = { ...preset.colors };
+  const anchor = state.anchorMode === '60' ? colors['60'] : colors['10'];
+
+  state.presetId = preset.id;
+  state.anchorHex = anchor;
+  const o = hexToOklch(anchor);
+  state.oklch = { L: o.L, C: o.C, H: o.H };
+
+  syncSliders();
+  updateAnchorUI();
+  state.colors = colors;
+  renderPalette();
+  showReference(preset);
+  toast('Палитра «' + preset.title + '» применена');
+}
+
+function showReference(preset) {
+  const ref = $('#reference');
+  ref.hidden = false;
+  $('#reference-media').innerHTML = presetArt(preset.id) + '<span class="media-hint">Референс палитры</span>';
+  $('#reference-title').textContent = preset.title;
+  $('#reference-note').textContent = preset.note + ' Кликните по оттенку, чтобы взять его за основу.';
+  $('#extracted-swatches').innerHTML = ['60', '30', '10'].map(role => `
+    <button class="ref-swatch" type="button" data-hex="${preset.colors[role]}">
+      <span class="ref-swatch__chip" style="background:${preset.colors[role]}"></span>
+      <span class="ref-swatch__meta"><b>${role}%</b><span>${preset.colors[role]}</span></span>
+    </button>
+  `).join('');
+  bindSwatches();
+}
+
+function bindSwatches() {
+  $$('#extracted-swatches .ref-swatch').forEach(btn => {
+    btn.onclick = () => {
+      setAnchor(btn.dataset.hex);
+      toast('Основа: ' + btn.dataset.hex);
+    };
+  });
+}
+
+/* ============================================================
+   11. ФОТО И ПИПЕТКА
+   ============================================================ */
+function handleUpload(event) {
+  const file = event.target.files && event.target.files[0];
+  event.target.value = '';
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { toast('Нужен файл изображения'); return; }
+
+  const reader = new FileReader();
+  reader.onload = e => {
+    const src = e.target.result;
+    const ref = $('#reference');
+    ref.hidden = false;
+    $('#reference-media').innerHTML =
+      '<img id="inspected-image" src="' + src + '" alt="Загруженное фото для анализа">' +
+      '<span class="media-hint">Кликните по фото, чтобы взять цвет</span>';
+    $('#reference-title').textContent = 'Ваше фото: ' + file.name;
+    $('#reference-note').textContent = 'Мы выделили доминирующие оттенки. Кликните по фото в любую точку — цвет станет основой палитры.';
+
+    const img = $('#inspected-image');
+    img.addEventListener('click', sampleFromImage);
+    img.addEventListener('load', () => {
+      const extracted = extractPalette(img);
+      if (!extracted) return;
+      renderExtracted(extracted);
+      setAnchor(state.anchorMode === '60' ? extracted['60'] : extracted['10']);
+      toast('Палитра собрана по вашему фото');
+    }, { once: true });
+    if (img.complete) img.dispatchEvent(new Event('load'));
+  };
+  reader.readAsDataURL(file);
+}
+
+function renderExtracted(colors) {
+  $('#extracted-swatches').innerHTML = ['60', '30', '10'].map(role => `
+    <button class="ref-swatch" type="button" data-hex="${colors[role]}">
+      <span class="ref-swatch__chip" style="background:${colors[role]}"></span>
+      <span class="ref-swatch__meta"><b>${role}%</b><span>${colors[role]}</span></span>
+    </button>
+  `).join('');
+  bindSwatches();
+}
+
+function extractPalette(img) {
+  try {
+    const size = 72;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.drawImage(img, 0, 0, size, size);
+    const data = ctx.getImageData(0, 0, size, size).data;
+
+    const buckets = new Map();
+    for (let i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 200) continue;
+      const r = data[i], g = data[i + 1], b = data[i + 2];
+      const key = ((r >> 4) << 8) | ((g >> 4) << 4) | (b >> 4);
+      const cell = buckets.get(key);
+      if (cell) { cell.n++; cell.r += r; cell.g += g; cell.b += b; }
+      else buckets.set(key, { n: 1, r, g, b });
+    }
+
+    const list = Array.from(buckets.values())
+      .map(cell => ({
+        n: cell.n,
+        hex: rgbToHex(cell.r / cell.n, cell.g / cell.n, cell.b / cell.n)
+      }))
+      .sort((a, b) => b.n - a.n)
+      .slice(0, 18);
+
+    if (!list.length) return null;
+
+    const scored = list.map(item => {
+      const o = hexToOklch(item.hex);
+      return { ...item, o, lum: relativeLuminance(item.hex) };
+    });
+
+    const byLight = [...scored].sort((a, b) => b.lum - a.lum);
+    const c60 = byLight.find(x => x.lum > 0.18) || byLight[0];
+
+    const byChroma = [...scored].sort((a, b) => b.o.C - a.o.C);
+    let c10 = byChroma.find(x => x !== c60 && Math.abs(x.lum - c60.lum) > 0.08);
+    if (!c10) c10 = byChroma[0];
+
+    const c30 = scored
+      .filter(x => x !== c60 && x !== c10)
+      .sort((a, b) => Math.abs(a.lum - 0.475) - Math.abs(b.lum - 0.475))[0] || c10;
+
+    return { '60': c60.hex, '30': c30.hex, '10': c10.hex };
+  } catch (e) {
+    return null;
+  }
+}
+
+function sampleFromImage(event) {
+  const img = event.currentTarget;
+  try {
+    const canvas = document.createElement('canvas');
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+
+    const rect = img.getBoundingClientRect();
+    const x = clamp(Math.floor(((event.clientX - rect.left) / rect.width) * w), 0, w - 1);
+    const y = clamp(Math.floor(((event.clientY - rect.top) / rect.height) * h), 0, h - 1);
+    const px = ctx.getImageData(x, y, 1, 1).data;
+    setAnchor(rgbToHex(px[0], px[1], px[2]));
+    toast('Цвет с фото: ' + state.anchorHex);
+  } catch (e) {
+    toast('Не удалось прочитать пиксель');
+  }
+}
+
+async function pickFromScreen() {
+  if (!('EyeDropper' in window)) {
+    toast('Пипетка недоступна в этом браузере — используйте выбор цвета');
+    return;
+  }
+  try {
+    const result = await new window.EyeDropper().open();
+    setAnchor(result.sRGBHex);
+    toast('Цвет с экрана: ' + state.anchorHex);
+  } catch (e) { /* пользователь отменил */ }
+}
+
+/* ============================================================
+   12. КОПИРОВАНИЕ И ЭКСПОРТ
+   ============================================================ */
+function paletteSpec() {
+  return ['60', '30', '10'].map(role => {
+    const hex = state.colors[role];
+    return role + '% · ' + hex + ' · RAL ' + nearestRAL(hex) + ' · ' + ncsApprox(hex) + ' · ' + colorName(hex);
+  }).join('\n');
+}
+
+async function copyRole(role) {
+  const hex = state.colors[role];
+  const ok = await copyText(hex);
+  toast(ok ? ('HEX ' + role + '% — ' + hex + ' скопирован') : 'Не удалось скопировать');
+}
+
+async function copyAll() {
+  const text = 'СТУДИЯ ПАЛИТРЫ · 60–30–10\n' +
+    'Гармония: ' + HARMONY_LABEL[state.harmony] + ' · режим: ' + (state.anchorMode === '60' ? 'от стен' : 'от акцента') + '\n\n' +
+    paletteSpec();
+  const ok = await copyText(text);
+  toast(ok ? 'Палитра и коды скопированы' : 'Не удалось скопировать');
+}
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawText(ctx, text, x, y, opts = {}) {
+  const size = opts.size || 14;
+  const weight = opts.weight || 400;
+  const family = opts.family === 'serif'
+    ? '"Cormorant Garamond", Georgia, "Times New Roman", serif'
+    : opts.family === 'mono'
+      ? '"SFMono-Regular", ui-monospace, Consolas, monospace'
+      : '"Plus Jakarta Sans", "Segoe UI", Arial, sans-serif';
+  const tracking = opts.tracking || 0;
+  ctx.save();
+  ctx.font = weight + ' ' + size + 'px ' + family;
+  ctx.fillStyle = opts.color || '#2B2521';
+  ctx.textBaseline = opts.baseline || 'alphabetic';
+  if (!tracking) {
+    ctx.textAlign = opts.align || 'left';
+    ctx.fillText(text, x, y);
+  } else {
+    const chars = Array.from(text);
+    const widths = chars.map(ch => ctx.measureText(ch).width);
+    const total = widths.reduce((s, w) => s + w, 0) + tracking * (chars.length - 1);
+    let cx = opts.align === 'right' ? x - total : opts.align === 'center' ? x - total / 2 : x;
+    ctx.textAlign = 'left';
+    chars.forEach((ch, i) => { ctx.fillText(ch, cx, y); cx += widths[i] + tracking; });
+  }
+  ctx.restore();
+}
+
+function svgToImage(svg) {
+  return new Promise((resolve, reject) => {
+    const clone = svg.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', '800');
+    clone.setAttribute('height', '600');
+    const data = new XMLSerializer().serializeToString(clone);
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error('svg'));
+    img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  });
+}
+
+async function downloadPalette() {
+  const btn = $('#btn-download');
+  const label = btn.querySelector('span');
+  const previous = label.textContent;
+  btn.disabled = true;
+  label.textContent = 'Собираем PNG…';
+
+  try {
+    if (document.fonts && document.fonts.ready) {
+      try { await document.fonts.ready; } catch (e) { /* игнорируем */ }
+    }
+
+    const W = 1400, H = 1120, S = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = W * S;
+    canvas.height = H * S;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(S, S);
+
+    // фон
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#FDFBF7');
+    bg.addColorStop(.55, '#F7F1E8');
+    bg.addColorStop(1, '#EEE3D5');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+
+    const glow = ctx.createRadialGradient(1160, 90, 20, 1160, 90, 620);
+    glow.addColorStop(0, 'rgba(195,154,99,.24)');
+    glow.addColorStop(1, 'rgba(195,154,99,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.strokeStyle = 'rgba(120,92,64,.18)';
+    ctx.lineWidth = 1;
+    roundRectPath(ctx, 32, 32, W - 64, H - 64, 20);
+    ctx.stroke();
+
+    // логотип
+    const mark = ctx.createLinearGradient(72, 60, 118, 106);
+    mark.addColorStop(0, '#BE7150');
+    mark.addColorStop(1, '#8C4728');
+    ctx.fillStyle = mark;
+    roundRectPath(ctx, 72, 60, 46, 46, 13);
+    ctx.fill();
+    drawText(ctx, 'ДИ', 95, 91, { size: 19, weight: 600, family: 'serif', color: '#FFF9F3', align: 'center' });
+
+    drawText(ctx, 'СТУДИЯ ПАЛИТРЫ', 134, 88, { size: 25, weight: 600, family: 'serif', color: '#2B2521', tracking: 4.2 });
+    drawText(ctx, 'Авторский инструмент дизайнера Дарьи Ивановой', 135, 106, { size: 11, color: '#8C8175', tracking: .3 });
+
+    drawText(ctx, 'ПАЛИТРА 60 · 30 · 10', 1328, 82, { size: 11, weight: 700, color: '#A65B3C', tracking: 2.4, align: 'right' });
+    drawText(ctx,
+      HARMONY_LABEL[state.harmony] + ' · ' + (state.anchorMode === '60' ? 'основа — стены' : 'основа — акцент'),
+      1328, 104, { size: 11.5, color: '#7C7368', align: 'right' });
+
+    ctx.strokeStyle = 'rgba(120,92,64,.2)';
+    ctx.beginPath();
+    ctx.moveTo(72, 146);
+    ctx.lineTo(1328, 146);
+    ctx.stroke();
+
+    // инфо-колонка
+    const advice = state.advice || buildAdvice(state.colors);
+    drawText(ctx, 'СТИЛЬ', 72, 200, { size: 9.5, weight: 700, color: '#A65B3C', tracking: 2.2 });
+    drawText(ctx, advice.style, 72, 232, { size: 23, weight: 600, family: 'serif', color: '#2B2521' });
+
+    const rows = [
+      { label: 'ГАРМОНИЯ', value: HARMONY_LABEL[state.harmony] },
+      { label: 'КОНТРАСТ 60 ↔ 10', value: contrastRatio(state.colors['60'], state.colors['10']).toFixed(1) + ' : 1' },
+      { label: 'СВЕТЛОТА СТЕН', value: Math.round(hexToOklch(state.colors['60']).L * 100) + '%' }
+    ];
+    rows.forEach((row, i) => {
+      const y = 296 + i * 62;
+      drawText(ctx, row.label, 72, y, { size: 9, weight: 700, color: '#8C8175', tracking: 1.8 });
+      drawText(ctx, row.value, 72, y + 24, { size: 15, weight: 600, color: '#2B2521' });
+      ctx.strokeStyle = 'rgba(120,92,64,.14)';
+      ctx.beginPath();
+      ctx.moveTo(72, y + 36);
+      ctx.lineTo(420, y + 36);
+      ctx.stroke();
+    });
+
+    drawText(ctx, 'L · C · H', 72, 486, { size: 9, weight: 700, color: '#8C8175', tracking: 1.8 });
+    ['60', '30', '10'].forEach((role, i) => {
+      const o = hexToOklch(state.colors[role]);
+      drawText(ctx, role + '%  ' + o.L.toFixed(2) + ' / ' + o.C.toFixed(3) + ' / ' + Math.round(o.H) + '°',
+        72, 508 + i * 16, { size: 10.5, weight: 400, family: 'mono', color: '#5E554C' });
+    });
+
+    // макет
+    try {
+      const roomImg = await svgToImage(document.getElementById('room-svg'));
+      ctx.save();
+      roundRectPath(ctx, 856, 176, 472, 354, 16);
+      ctx.clip();
+      ctx.drawImage(roomImg, 856, 176, 472, 354);
+      ctx.restore();
+      ctx.strokeStyle = 'rgba(120,92,64,.22)';
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, 856, 176, 472, 354, 16);
+      ctx.stroke();
+    } catch (e) { /* без макета */ }
+
+    // карточки цветов
+    const cardY = 580, cardW = 400, cardH = 364, gap = 28;
+    ['60', '30', '10'].forEach((role, i) => {
+      const x = 72 + i * (cardW + gap);
+      const hex = state.colors[role];
+
+      ctx.save();
+      ctx.shadowColor = 'rgba(90,64,42,.14)';
+      ctx.shadowBlur = 26;
+      ctx.shadowOffsetY = 12;
+      ctx.fillStyle = '#FFFFFF';
+      roundRectPath(ctx, x, cardY, cardW, cardH, 20);
+      ctx.fill();
+      ctx.restore();
+
+      ctx.strokeStyle = 'rgba(120,92,64,.16)';
+      ctx.lineWidth = 1;
+      roundRectPath(ctx, x, cardY, cardW, cardH, 20);
+      ctx.stroke();
+
+      roundRectPath(ctx, x + 16, cardY + 16, cardW - 32, 180, 12);
+      ctx.fillStyle = hex;
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(0,0,0,.08)';
+      roundRectPath(ctx, x + 16, cardY + 16, cardW - 32, 180, 12);
+      ctx.stroke();
+
+      // бейдж доли
+      ctx.fillStyle = 'rgba(255,255,255,.92)';
+      roundRectPath(ctx, x + 28, cardY + 28, 44, 22, 7);
+      ctx.fill();
+      drawText(ctx, role + '%', x + 50, cardY + 43, {
+        size: 10, weight: 700, color: '#2B2521', align: 'center'
+      });
+
+      drawText(ctx, hex, x + 26, cardY + 244, { size: 26, weight: 600, family: 'mono', color: '#2B2521', tracking: .5 });
+      drawText(ctx, colorName(hex), x + 26, cardY + 270, { size: 12.5, color: '#5E554C' });
+
+      ctx.strokeStyle = 'rgba(120,92,64,.18)';
+      ctx.beginPath();
+      ctx.moveTo(x + 26, cardY + 288);
+      ctx.lineTo(x + cardW - 26, cardY + 288);
+      ctx.stroke();
+
+      drawText(ctx, 'RAL ≈', x + 26, cardY + 314, { size: 9, weight: 700, color: '#8C8175', tracking: 1.6 });
+      drawText(ctx, nearestRAL(hex), x + cardW - 26, cardY + 314, { size: 12, weight: 500, family: 'mono', color: '#2B2521', align: 'right' });
+
+      drawText(ctx, 'NCS ≈', x + 26, cardY + 340, { size: 9, weight: 700, color: '#8C8175', tracking: 1.6 });
+      drawText(ctx, ncsApprox(hex), x + cardW - 26, cardY + 340, { size: 12, weight: 500, family: 'mono', color: '#2B2521', align: 'right' });
+    });
+
+    // футер
+    ctx.strokeStyle = 'rgba(120,92,64,.2)';
+    ctx.beginPath();
+    ctx.moveTo(72, 996);
+    ctx.lineTo(1328, 996);
+    ctx.stroke();
+
+    drawText(ctx, 'Студия палитры © 2026. Авторский инструмент дизайнера Дарьи Ивановой.', 72, 1026, {
+      size: 12, color: '#7C7368'
+    });
+    drawText(ctx, new Date().toLocaleDateString('ru-RU'), 1328, 1026, {
+      size: 11, weight: 600, color: '#A65B3C', align: 'right', tracking: 1
+    });
+
+    const link = document.createElement('a');
+    const slug = state.colors['60'].replace('#', '').toLowerCase();
+    link.download = 'studiya-palitry-' + slug + '.png';
+    link.href = canvas.toDataURL('image/png');
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    toast('Палитра сохранена в PNG');
+  } catch (e) {
+    console.error(e);
+    toast('Не удалось сохранить файл — попробуйте ещё раз');
+  } finally {
+    btn.disabled = false;
+    label.textContent = previous;
+  }
+}
+
+/* ============================================================
+   13. СОБЫТИЯ
+   ============================================================ */
+function setAnchorMode(mode) {
+  if (mode === state.anchorMode) return;
+  const next = mode === '60' ? state.colors['60'] : state.colors['10'];
+  state.anchorMode = mode;
+  updateModeUI();
+  state.presetId = null;
+  setAnchor(next);
+}
+
+function setHarmony(harmony) {
+  if (!HARMONY_LABEL[harmony]) return;
+  state.harmony = harmony;
+  state.presetId = null;
+  updateHarmonyUI();
+  recalc();
+}
+
+function onSliderInput() {
+  const L = clamp(parseFloat(el.l.value) || 0, 0, 1);
+  const C = clamp(parseFloat(el.c.value) || 0, 0, 0.4);
+  const H = clamp(parseFloat(el.h.value) || 0, 0, 360);
+
+  state.oklch = { L, C, H };
+  const hex = oklchToHex(L, C, H);
+
+  state.anchorHex = hex;
+  state.presetId = null;
+  updateAnchorUI();
+  recalc();
+}
+
+function onHexInput() {
+  const raw = el.hexInput.value.trim();
+  let value = raw;
+  if (!value.startsWith('#')) value = '#' + value;
+  const hex = normHex(value);
+  if (!hex) {
+    el.hexInput.classList.add('is-invalid');
+    return;
+  }
+  el.hexInput.classList.remove('is-invalid');
+  setAnchor(hex);
+}
+
+function randomAnchor() {
+  const pool = [
+    '#E2DAD0', '#D9C7B4', '#C9D2C0', '#EBD8CF', '#CBD7DE', '#E7DCC3',
+    '#D5C3B0', '#C4CDB8', '#E4CFC2', '#DCE3E6', '#E8D5C4', '#CFD5CB'
+  ].filter(h => h !== state.anchorHex);
+  const hex = pool[Math.floor(Math.random() * pool.length)];
+  setAnchor(hex);
+  toast('Новая основа: ' + hex);
+}
+
+function bindEvents() {
+  el.mode60.addEventListener('click', () => setAnchorMode('60'));
+  el.mode10.addEventListener('click', () => setAnchorMode('10'));
+
+  ['l', 'c', 'h'].forEach(key => {
+    el[key].addEventListener('input', onSliderInput);
+  });
+
+  el.colorPicker.addEventListener('input', e => setAnchor(e.target.value));
+  el.colorPicker.addEventListener('change', e => setAnchor(e.target.value));
+
+  el.hexInput.addEventListener('change', onHexInput);
+  el.hexInput.addEventListener('blur', () => {
+    if (el.hexInput.classList.contains('is-invalid')) {
+      el.hexInput.value = state.anchorHex;
+      el.hexInput.classList.remove('is-invalid');
+    }
+  });
+  el.hexInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); onHexInput(); el.hexInput.blur(); }
+  });
+
+  $('#btn-random').addEventListener('click', randomAnchor);
+  $('#btn-upload').addEventListener('click', () => $('#image-upload').click());
+  $('#image-upload').addEventListener('change', handleUpload);
+  $('#btn-eyedropper').addEventListener('click', pickFromScreen);
+  $('#btn-close-reference').addEventListener('click', () => { $('#reference').hidden = true; });
+  $('#btn-download').addEventListener('click', downloadPalette);
+  $('#btn-copy-all').addEventListener('click', copyAll);
+
+  $$('.harm').forEach(btn => {
+    btn.addEventListener('click', () => setHarmony(btn.id.replace('harm-', '')));
+  });
+
+  document.addEventListener('click', e => {
+    const copyBtn = e.target.closest('[data-copy]');
+    if (copyBtn) copyRole(copyBtn.dataset.copy);
+  });
+}
+
+/* ============================================================
+   14. ИНИЦИАЛИЗАЦИЯ
+   ============================================================ */
+function init() {
+  renderPresetCards();
+  updateModeUI();
+  updateHarmonyUI();
+  syncSliders();
+  updateAnchorUI();
+  state.colors = paletteFor(state.harmony);
+  renderPalette();
+  bindEvents();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
